@@ -1,4 +1,4 @@
-# Forest fleet routing and carrier scheduling
+# Optimizing Dedicated Fleet Routing and Carrier Scheduling
 
 **Éliane Nguemaleu · Université Laval · 2nd place, solo entry, AIMMS–MOPTA 2026**
 **Base cost from the workbook: $1,471,423.87.** See [cost corrections and experimental run settings](ERRATA.md) before comparing results.
@@ -15,7 +15,7 @@ Each configuration links to its source material, workbooks and available diagnos
 
 | Configuration | Historical setting | Fleet orders | Open market | Penalty | Total cost |
 |---|---|---:|---:|---:|---:|
-| [00 · Baseline](results/00-baseline/) | Hard limits | 70 | 93.0% | $0 | $1,471,423.87 |
+| [00 · Baseline](results/00-baseline/) | Hard limits, 1,800 s | 70 | 93.0% | $0 | $1,471,423.87 |
 | [01 · Soft caps, no custom heuristic](results/01-soft-caps/) | 10 mi, 700 s | 68 | 93.2% | $960 | $1,477,658.53 |
 | [01 · Soft caps, no custom heuristic](results/01-soft-caps/) | 350 mi, 700 s | 18 | 98.2% | $0 | $1,514,158.79 |
 | [02 · Greedy start](results/02-greedy-start/) | 350 mi, 700 s | 53 | 94.7% | $92,670 | $1,591,030.25 |
@@ -49,7 +49,7 @@ The hard-cap base case uses no custom initialization heuristic. Slide 13 separat
 ## From orders to decisions
 
 1. [Python input preparation](AIMMS_MOPTA_2026/read_input_data.py) groups orders by ISO delivery week and separates mills, customer sites and carrier homes even when they share a city.
-2. [AIMMS formulation](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) solves a mixed-integer linear program one week at a time with CPLEX. MainExecution sets a 1,300-second time limit and a 1.5% relative optimality tolerance. These settings do not guarantee the achieved gap. Slide 6 reports a different limit of 1,800 seconds per week. Verify the run settings before comparing solve times.
+2. [AIMMS formulation](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) solves a mixed-integer linear program one week at a time with CPLEX. The author confirmed a baseline time limit of 1,800 seconds per week and the model specifies a 1.5% relative optimality tolerance. To match the historical run, change MIP_Time_Limit in MainExecution from 1,300 to 1,800 in a working copy and check the CPLEX log.
 3. [Python reporting](AIMMS_MOPTA_2026/post_solve.py) matches dedicated movements to individual orders by origin, destination and week. Within a group it assigns sorted order IDs to available dedicated movements, then labels remaining orders as open market. This step translates the solution into dispatch records after optimization.
 4. The AIMMS WebUI and Excel report expose the resulting orders, tours and carrier metrics.
 
