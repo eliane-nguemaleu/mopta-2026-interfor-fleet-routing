@@ -1,13 +1,34 @@
 # Optimizing Dedicated Fleet Routing and Carrier Scheduling
 
-**Éliane Nguemaleu · Université Laval · 2nd place, solo entry, AIMMS–MOPTA 2026**
-**Base cost from the workbook: $1,471,423.87.** See [cost corrections and experimental run settings](ERRATA.md) before comparing results.
+**Éliane Nguemaleu · Université Laval**
+2nd place, solo entry · AIMMS–MOPTA 2026 · Interfor challenge
 
-Which lumber deliveries should a dedicated fleet handle, and which should go to the open market? This project models that choice alongside the routes and schedules needed to serve those deliveries. The objective accounts for dedicated travel, subcontracted shipments and the cost of leaving carriers inactive.
+[Model](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) · [Python reporting](AIMMS_MOPTA_2026/post_solve.py) · [Final slides](docs/MOPTA-2026-finals.pptx) · [Report](docs/original-report.pdf) · [Corrections](ERRATA.md)
+
+## Which loads should the fleet carry?
+
+Interfor’s planning problem covers **1,000 lumber deliveries, 20 carriers and two weeks**. Assigning a load to the dedicated fleet also means finding a route that gets the driver home within the distance limits. Sending it to the open market can leave a carrier idle while the minimum revenue guarantee still applies.
+
+I built a mixed-integer linear model in AIMMS, solved it with CPLEX and used Python to turn the routes into order assignments and carrier performance reports. The WebUI lets planners inspect routes, costs and individual orders.
+
+| Baseline cost | Dedicated loads | Outsourced loads | Active carriers | Final week MIP gap |
+|---:|---:|---:|---:|---:|
+| $1,471,423.87 | 70 | 930 | 15 of 20 | 1.20% |
+
+![AIMMS dashboard showing a carrier route, costs and order assignments](docs/results.png)
+
+## What changes the dispatch plan?
+
+**Which rule should a planner revisit first?** Raising the maximum distance for the final return leg from 100 to 800 miles moved 50 additional orders onto the dedicated fleet and reduced modeled cost by $9,594 over two weeks. Before changing the rule, a planner would need to assess its operational purpose and check whether market rates and fleet costs include comparable expenses.
+
+| Maximum return leg | Fleet orders | Open-market share | Active carriers |
+|---|---:|---:|---:|
+| 100 miles | 70 | 93% | 15 |
+| 800 miles | 120 | 88% | 19 |
+
+Source: finals slides 7, 11 and 15. Order counts follow from the reported shares. These are scenario estimates, not realized savings. The figures have not been reproduced from this source snapshot.
 
 ## Study design and results
-
-[Final presentation (PowerPoint)](docs/MOPTA-2026-finals.pptx) · [Original report (PDF)](docs/original-report.pdf) · [Corrections and run settings](ERRATA.md)
 
 Each configuration links to its source material, workbooks and available diagnostics. The study covers 1,000 orders across two weeks. Objectives include applicable penalties. Time settings are per weekly solve.
 
@@ -22,23 +43,6 @@ Each configuration links to its source material, workbooks and available diagnos
 | [02 · Greedy start](results/02-greedy-start/) | 350 mi, 1,800 s | 64 | 93.6% | $79,660 | $1,569,903.08 |
 
 The hard-cap plan had the lowest observed objective. These runs compare feasible plans under different solve conditions. An [additional comparison log](results/other/unmatched-comparison.log) is excluded because it could not be matched to these runs.
-
-## What changes the dispatch plan?
-
-The August 2026 finals presentation reports a two-week case with **1,000 loads and 20 carriers**. The base plan assigns 70 loads to the dedicated fleet and 930 to the open market. Fifteen carriers operate at least once over the horizon. The reported final MIP gap is 1.20%.
-
-**Which rule should a planner revisit first?** Raising the maximum distance for the final return leg from 100 to 800 miles moved 50 additional orders onto the dedicated fleet and reduced modeled cost by $9,594 over two weeks. Before changing the rule, a planner would need to assess its operational purpose and check whether market rates and fleet costs include comparable expenses.
-
-| Maximum return leg | Fleet orders | Open-market share | Active carriers |
-|---|---:|---:|---:|
-| 100 miles | 70 | 93% | 15 |
-| 800 miles | 120 | 88% | 19 |
-
-Source: finals slides 7, 11 and 15. Order counts follow from the reported shares. These are scenario estimates, not realized savings. The figures have not been reproduced from this source snapshot.
-
-![AIMMS results screen with carrier route map, cost breakdown, operating indicators and order assignments](docs/results.png)
-
-*Results screen from slide 9 of the finals presentation.*
 
 ## Model scope and experiments
 
@@ -61,7 +65,7 @@ Keep the supplied workbook alongside the project file. In WebUI select **Upload 
 
 ## Data and attribution
 
-Based on the [official starter project](https://github.com/fhathorn/mopta-26) for the [Interfor challenge](https://coral.ise.lehigh.edu/mopta2026/competition/). This snapshot includes the participant's working workbook. The loader expects Locations_Edited, Order_Edited, Lanes_Edited and Carriers. Verify those tabs before replacing it with an upstream copy.
+Fergus Hathorn provided the [official starter project](https://github.com/fhathorn/mopta-26) for the [Interfor challenge](https://coral.ise.lehigh.edu/mopta2026/competition/). I adapted the starter project for the routing model, the post-solve analysis and the later greedy initialization experiment. This snapshot includes my working copy of the competition workbook. The loader expects Locations_Edited, Order_Edited, Lanes_Edited and Carriers. Verify those tabs before replacing it with an upstream copy.
 
 ## Independent checks
 

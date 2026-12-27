@@ -1,10 +1,10 @@
 [project]
 name = "AIMMS_MOPTA_2026"
 version = "0.1.0"
-description = "Starter template for the AIMMS MOPTA competition 2026"
+description = "Interfor fleet routing and carrier scheduling | AIMMS-MOPTA 2026"
 requires-python = "==3.13.*"
 authors = [
-    {name = "Fergus Hathorn", email = "fergus.hathorn@aimms.com"},
+    {name = "Éliane Nguemaleu"},
 ]
 dependencies = [
     "aimmspy",
