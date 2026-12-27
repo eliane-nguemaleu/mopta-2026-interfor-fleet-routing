@@ -1,0 +1,22 @@
+CPXPARAM_TimeLimit                               700
+MIP start 'm1' defined solution with objective 1235333.9610.
+MIP start 'm1' defined initial solution with objective 1235333.9610.
+MIP - Time limit exceeded, integer feasible:  Objective = 8.2268543100e+05
+Current MIP best bound = 7.1591968039e+05 (gap = 12.98%)
+CPXPARAM_TimeLimit                               700
+MIP start 'm1' defined no solution.
+Warning:  No solution found from 1 MIP starts.
+Retaining values of one MIP start for possible repair.
+MIP - Time limit exceeded, integer feasible:  Objective = 1.5910302450e+06
+Current MIP best bound = 1.5352689370e+06 (gap = 3.50%)
+CPXPARAM_TimeLimit                               1800
+MIP start 'm1' defined solution with objective 1235333.9610.
+MIP start 'm1' defined initial solution with objective 1235333.9610.
+MIP - Time limit exceeded, integer feasible:  Objective = 8.0605391200e+05
+Current MIP best bound = 7.1593351313e+05 (gap = 11.18%)
+CPXPARAM_TimeLimit                               1800
+MIP start 'm1' defined no solution.
+Warning:  No solution found from 1 MIP starts.
+Retaining values of one MIP start for possible repair.
+MIP - Time limit exceeded, integer feasible:  Objective = 1.5699030770e+06
+Current MIP best bound = 1.5187043647e+06 (gap = 3.26%)

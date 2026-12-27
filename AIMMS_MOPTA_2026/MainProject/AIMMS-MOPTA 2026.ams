@@ -1,0 +1,720 @@
+## ams_version=1.0
+
+Model Main_AIMMS_MOPTA_2026 {
+	Section Raw_Input_Data {
+		Procedure ReadInputData {
+			Body: {
+				py::run_python_script("read_input_data.py");
+			}
+		}
+		DeclarationSection InputData {
+			Set s_Locations {
+				Index: i_location, i_location1, i_location2, i_location3, i_location4;
+			}
+			Set s_Customers {
+				SubsetOf: s_Locations;
+				Index: i_customer;
+			}
+			Set s_Mills {
+				SubsetOf: s_Locations;
+				Index: i_mill;
+			}
+			Set s_Drivers_Homes {
+				SubsetOf: s_Locations;
+			}
+			Set s_Drivers {
+				Index: i_driver;
+			}
+			Set s_Weeks {
+				Index: i_weeks;
+			}
+			Set s_Days {
+				SubsetOf: Integers;
+				Index: i_day, i_day1, i_day2;
+				Property: ElementsAreNumerical;
+				OrderBy: i_day;
+				Definition: ElementRange(1, 5, 1);
+			}
+			Set s_Lanes {
+				SubsetOf: (s_Locations,s_Locations);
+				Definition: {
+					{(i_location1, i_location2) | i_location1 <> i_location2
+					            AND (
+					                   (i_location1 IN s_Mills          AND i_location2 IN s_Customers)
+					                OR (i_location1 IN s_Customers     AND i_location2 IN s_Mills)
+					                OR (i_location1 IN s_Customers     AND i_location2 IN s_Drivers_Homes)
+					                OR (i_location1 IN s_Drivers_Homes AND i_location2 IN s_Mills)
+					            )
+					 }
+				}
+			}
+			Set s_Tours {
+				SubsetOf: Integers;
+				Index: i_tour, i_tour1, i_tour2;
+				Property: ElementsAreNumerical;
+				OrderBy: i_tour;
+				Definition: ElementRange(1, 1, 1);
+			}
+			Parameter p_longitude {
+				IndexDomain: i_location;
+			}
+			Parameter p_latitude {
+				IndexDomain: i_location;
+			}
+			Parameter p_min_weekly_revenue {
+				Range: nonnegative;
+				InitialData: 4000;
+			}
+			Parameter p_max_daily_dist {
+				Range: nonnegative;
+				InitialData: 450;
+			}
+			ElementParameter p_current_week {
+				Range: s_Weeks;
+			}
+			Parameter p_max_final_lane {
+				Range: nonnegative;
+				InitialData: 100;
+			}
+			Parameter p_deadhead_percentage {
+				Range: [0, 1];
+				InitialData: 0.5;
+			}
+			ElementParameter p_l_of_d {
+				IndexDomain: i_driver;
+				Range: s_Locations;
+			}
+			Parameter p_max_lane_per_day {
+				Range: integer;
+				Definition: ceil(p_max_daily_dist/p_min_dist_lane);
+			}
+			Parameter p_max_tour_lenght {
+				Range: integer;
+				Definition: p_max_lane_per_day* card(s_Days);
+			}
+			Parameter p_Fleet_size {
+				Range: integer;
+				InitialData: 20;
+			}
+			Parameter p_min_dist_lane {
+				Range: integer;
+				InitialData: 50;
+			}
+			Parameter p_cost {
+				IndexDomain: (i_location1,i_location2) in s_Lanes;
+				Range: nonnegative;
+			}
+			Parameter p_ord {
+				IndexDomain: (i_mill,i_customer,i_weeks);
+				Range: integer;
+			}
+			Parameter p_additional_cost {
+				IndexDomain: (i_mill,i_customer);
+				Range: nonnegative;
+			}
+			Parameter p_dist {
+				IndexDomain: (i_location1,i_location2) in s_Lanes;
+				Range: nonnegative;
+			}
+		}
+	}
+	DeclarationSection Declaration_Model {
+		Constraint c_deadhead_limit {
+			IndexDomain: i_weeks;
+			Definition: v_Total_dist_w(i_weeks) - v_Total_dist_w_ord(i_weeks) <=p_deadhead_percentage * v_Total_dist_w(i_weeks);
+		}
+		Constraint c_total_dist_ord {
+			IndexDomain: i_weeks;
+			Definition: {
+				sum ((i_mill,i_customer,i_driver, i_day,i_tour) | p_ord(i_mill,i_customer,i_weeks)>=1,
+				          p_dist(i_mill,i_customer)  * v_X(i_mill,i_customer,i_driver,i_day,i_weeks,i_tour))
+				           = v_Total_dist_w_ord(i_weeks)
+			}
+		}
+		Constraint c_total_dist {
+			IndexDomain: (i_weeks);
+			Definition: {
+				sum ((i_location1,i_location2,i_driver,i_day,i_tour ) |(i_location1,i_location2) in s_Lanes,
+				          p_dist(i_location1,i_location2) * v_X(i_location1,i_location2,i_driver,i_day,i_weeks,i_tour))
+				           = v_Total_dist_w(i_weeks)
+			}
+		}
+		Constraint c_dist_final_lane {
+			IndexDomain: (i_location1, i_location2,i_driver,i_tour,i_day,i_weeks) | i_location1 in s_Customers and i_location2 = p_l_of_d(i_driver);
+			Definition: {
+				p_dist(i_location1,i_location2) * v_X(i_location1,i_location2,i_driver,i_day,i_weeks,i_tour)
+				          <= p_max_final_lane
+			}
+		}
+		Constraint c_min_weekly_revenue {
+			IndexDomain: (i_driver,i_weeks);
+			Definition: {
+				sum ((i_location1,i_location2, i_day,i_tour) |(i_location1,i_location2) in s_Lanes,
+				          p_cost(i_location1,i_location2) * v_X(i_location1,i_location2,i_driver,i_day,i_weeks,i_tour))
+				           >= p_min_weekly_revenue * v_D(i_driver,i_weeks)
+			}
+		}
+		Constraint c_max_daily_dist {
+			IndexDomain: (i_driver,i_day,i_weeks);
+			Definition: {
+				sum ((i_tour,i_location1,i_location2) |(i_location1,i_location2) in s_Lanes,
+				          p_dist(i_location1,i_location2) * v_X(i_location1,i_location2,i_driver,i_day,i_weeks,i_tour))
+				           <= p_max_daily_dist
+			}
+		}
+		Constraint c_order_satisfaction {
+			IndexDomain: (i_mill,i_customer,i_weeks)|i_weeks= p_current_week;
+			Definition: sum((i_driver, i_day,i_tour), v_X(i_mill,i_customer,i_driver,i_day,i_weeks,i_tour)) + v_Alpha(i_mill,i_customer,i_weeks) = p_ord(i_mill,i_customer,i_weeks);
+		}
+		Constraint c_beta_linf {
+			IndexDomain: (i_driver,i_day ,i_weeks);
+			Definition: v_Beta(i_driver,i_day,i_weeks) <= sum((i_tour,i_location1, i_location2 ) | (i_location1, i_location2) in s_Lanes, v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour));
+		}
+		Constraint c_driver_dayoff_home {
+			IndexDomain: (i_driver,i_day1,i_day2,i_weeks) | i_day1 <> Last(s_Days) and i_day2 = i_day1 + 1;
+			Definition: sum((i_tour,i_day) | i_day <= i_day1, v_Vf(i_tour,i_driver,i_weeks,i_day)) >= v_Beta(i_driver,i_day1,i_weeks) -v_Beta(i_driver,i_day2,i_weeks);
+		}
+		Constraint c_driver_dayoff_home2 {
+			IndexDomain: (i_driver,i_day1,i_day2,i_weeks) | i_day1 <> Last(s_Days) and i_day2 = i_day1 + 1;
+			Definition: sum((i_tour,i_day) | i_day <= i_day1, v_Vd(i_tour,i_driver,i_weeks,i_day))-sum((i_tour,i_day) | i_day <= i_day1, v_Vf(i_tour,i_driver,i_weeks,i_day)) <= v_Beta(i_driver,i_day2,i_weeks)*card(s_Tours);
+		}
+		Constraint c_vD_linf {
+			IndexDomain: (i_driver,i_weeks);
+			Definition: sum((i_tour,i_day), V_Vd(i_tour,i_driver,i_weeks,i_day))<= v_D(i_driver,i_weeks)*card(s_Tours);
+		}
+		Constraint c_driver_dayoff_home_after {
+			IndexDomain: (i_driver,i_tour1,i_tour2,i_weeks) | i_tour1 <> Last(s_Tours) and i_tour2 = i_tour1 + 1;
+			Definition: sum(i_day, v_Vf(i_tour1,i_driver,i_weeks,i_day)) >= v_V(i_tour2,i_driver,i_weeks);
+		}
+		Constraint c_Carriers_fleet_size {
+			IndexDomain: i_weeks;
+			Definition: sum(i_driver, v_D(i_driver,i_weeks))<=p_Fleet_size;
+		}
+		Constraint c_tour_order {
+			IndexDomain: (i_driver,i_tour1,i_tour2,i_weeks) | i_tour1 <> Last(s_Tours) and i_tour2 = i_tour1 + 1;
+			Definition: sum(i_day, i_day *v_Vf(i_tour1,i_driver,i_weeks,i_day)) <= sum(i_day, i_day * v_Vd(i_tour2,i_driver,i_weeks,i_day)) + card(s_Days) * (1-sum(i_day, v_Vd(i_tour2,i_driver,i_weeks,i_day)));
+		}
+		Constraint c_driver_tournee_unicite {
+			IndexDomain: (i_location1, i_location2, i_driver,i_day,i_weeks) |(i_location1, i_location2) in s_lanes;
+			Definition: sum(i_tour, v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour)) <= 1;
+		}
+		Constraint c_driver_subsequent_tours {
+			IndexDomain: (i_driver,i_tour1,i_tour2,i_weeks) | i_tour1 <> Last(s_Tours) and i_tour2 = i_tour1 + 1;
+			Definition: v_V(i_tour2,i_driver,i_weeks) <= v_V(i_tour1,i_driver,i_weeks);
+		}
+		Constraint c_driver_tournee_debut {
+			IndexDomain: (i_tour,i_driver,i_weeks);
+			Definition: sum(i_day, v_Vd(i_tour,i_driver,i_weeks,i_day)) = v_V(i_tour,i_driver,i_weeks);
+		}
+		Constraint c_driver_tournee_fin {
+			IndexDomain: (i_tour,i_driver,i_weeks);
+			Definition: sum(i_day, v_Vf(i_tour,i_driver,i_weeks,i_day)) = v_V(i_tour,i_driver,i_weeks);
+		}
+		Constraint c_any_pos {
+			IndexDomain: {
+				(i_location2, i_driver, i_tour, i_weeks)  |  not (i_location2 in s_Drivers_Homes);
+			}
+			Definition: v_Pos(i_location2,i_driver,i_tour,i_weeks) >= v_vis(i_location2,i_driver,i_tour,i_weeks);
+		}
+		Constraint c_visit_lower_def {
+			IndexDomain: (i_location2, i_driver,i_tour,i_weeks) |  (i_location2 = p_l_of_d(i_driver) or i_location2 in s_Mills or i_location2 in s_Customers);
+			Definition: sum((i_day ,i_location1), v_X(i_location1,i_location2, i_driver,i_day,i_weeks,i_tour))<= v_Vis(i_location2,i_driver,i_tour,i_weeks);
+		}
+		Constraint c_subsequent_pos {
+			IndexDomain: (i_location1,i_location2, i_driver,i_tour,i_weeks) | (i_location1,i_location2) in s_Lanes and not (i_location1 in s_Drivers_Homes) and not ( i_location2 in  s_Drivers_Homes);
+			Definition: {
+				v_Pos(i_location2,i_driver,i_tour,i_weeks) >= v_Pos(i_location1,i_driver,i_tour,i_weeks) +1
+				                                             - (p_max_tour_lenght+1)*(1 - sum(i_day,v_X(i_location1,i_location2, i_driver,i_day,i_weeks,i_tour)))
+			}
+		}
+		Constraint c_first_mill_pos {
+			IndexDomain: (i_location1,i_location2, i_driver,i_weeks,i_tour) | (i_location1,i_location2) in s_Lanes and i_location1 = p_l_of_d(i_driver) and i_location2 in s_Mills;
+			Definition: v_Pos(i_location2,i_driver,i_tour,i_weeks) >= 2 - 2*(1 - sum(i_day,v_X(i_location1,i_location2, i_driver,i_day,i_weeks,i_tour)));
+		}
+		Constraint c_home_pos {
+			IndexDomain: (i_location, i_driver,i_tour,i_weeks) | i_location = p_l_of_d(i_driver) and i_weeks=p_current_week;
+			Definition: v_Pos(i_location,i_driver,i_tour,i_weeks) = 1;
+		}
+		Constraint c_daily_order {
+			IndexDomain: (i_location, i_driver,i_tour,i_weeks) | i_location <>  p_l_of_d(i_driver);
+			Definition: {
+				sum( (i_location1, i_day) | (i_location1, i_location) in s_Lanes,
+				             i_day * v_X(i_location1, i_location, i_driver, i_day, i_weeks, i_tour) )
+				        <=
+				        sum( (i_location2, i_day) | (i_location, i_location2) in s_Lanes,
+				             i_day * v_X(i_location, i_location2, i_driver, i_day, i_weeks, i_tour) )
+			}
+		}
+		Constraint c_no_work_dayof {
+			IndexDomain: (i_driver,i_day,i_weeks);
+			Definition: {
+				sum((i_tour,i_location1, i_location2) |(i_location1, i_location2) in s_Lanes,
+				      v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour)) <= p_max_lane_per_day * v_Beta(i_driver, i_day, i_weeks)
+			}
+		}
+		Constraint c_no_work_dayof_2 {
+			IndexDomain: (i_tour,i_driver,i_weeks);
+			Definition: {
+				sum((i_day,i_location1, i_location2) |(i_location1, i_location2) in s_Lanes,
+				      v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour)) <= p_max_tour_lenght * v_V(i_tour,i_driver, i_weeks)
+			}
+		}
+		Constraint c_forbid_lane_2 {
+			IndexDomain: (i_location1, i_location2, i_driver,i_day,i_weeks,i_tour) |(i_location1, i_location2) in s_lanes and (i_location1 in s_Drivers_Homes and i_location1 <> p_l_of_d(i_driver));
+			Definition: v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour) = 0;
+		}
+		Constraint c_flow_conservation {
+			IndexDomain: (i_location,i_driver,i_weeks,i_tour);
+			Definition: {
+				sum((i_location2,i_day) | (i_location,i_location2) in s_Lanes,
+				          v_X(i_location,i_location2,i_driver,i_day,i_weeks,i_tour)) = 
+				      sum((i_location1,i_day) | (i_location1,i_location) in s_Lanes,
+				          v_X(i_location1,i_location,i_driver,i_day,i_weeks,i_tour))
+			}
+		}
+		Constraint c_depart {
+			IndexDomain: (i_driver,i_day,i_weeks,i_tour);
+			Definition: {
+				sum((i_location1, i_location2) |(i_location1, i_location2) in s_Lanes 
+				                               and i_location1 = p_l_of_d(i_driver)
+				                               and i_location2 in s_Mills,
+				        v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour)) = v_Vd(i_tour,i_driver,i_weeks,i_day)
+			}
+		}
+		Constraint c_back {
+			IndexDomain: (i_driver,i_day,i_weeks,i_tour);
+			Definition: {
+				sum((i_location1, i_location2) |(i_location1, i_location2) in s_Lanes 
+				                               and i_location1 in s_Customers 
+				                               and i_location2 = p_l_of_d(i_driver),
+				        v_X(i_location1, i_location2,i_driver,i_day,i_weeks,i_tour)) = v_Vf(i_tour,i_driver,i_weeks,i_day)
+			}
+		}
+		Variable v_Total_dist_w_ord {
+			IndexDomain: i_weeks;
+			Range: nonnegative;
+		}
+		Variable v_Vis {
+			IndexDomain: (i_location,i_driver,i_tour,i_weeks)| (i_location = p_l_of_d (i_driver) OR i_location in s_Mills OR i_location in s_Customers);
+			Range: binary;
+		}
+		Variable v_Total_dist_w {
+			IndexDomain: i_weeks;
+			Range: nonnegative;
+		}
+		Variable v_Pos {
+			IndexDomain: (i_location,i_driver,i_tour,i_weeks)|( i_location = p_l_of_d (i_driver) OR i_location in s_Mills OR i_location in s_Customers);
+			Range: [0, p_max_tour_lenght];
+		}
+		Variable v_Alpha {
+			IndexDomain: (i_mill,i_customer,i_weeks) | p_ord(i_mill,i_customer,i_weeks)>=1;
+			Range: integer;
+		}
+		Variable v_Beta {
+			IndexDomain: (i_driver,i_day,i_weeks);
+			Range: binary;
+		}
+		Variable v_X {
+			IndexDomain: {
+				(i_location1,i_location2,i_driver,i_day,i_weeks,i_tour) | (i_location1,i_location2) in s_Lanes  
+				and (p_dist(i_location1, i_location2) <= p_max_daily_dist)
+				and (not(i_location1 in s_Drivers_Homes) OR i_location1 = p_l_of_d(i_driver))
+				and (not(i_location2 in s_Drivers_Homes) OR i_location2 = p_l_of_d(i_driver)) 
+				and (not(i_location1 in s_Customers and i_location2 = p_l_of_d(i_driver)) or p_dist(i_location1, i_location2) <= p_max_final_lane)
+				and (not(i_location1 in s_Mills and i_location2 in s_Customers) or p_ord(i_location1,i_location2,i_weeks)>=1 )
+			}
+			Range: binary;
+		}
+		Variable v_D {
+			IndexDomain: (i_driver,i_weeks);
+			Range: binary;
+		}
+		Variable v_V {
+			IndexDomain: (i_tour,i_driver,i_weeks);
+			Range: binary;
+		}
+		Variable v_Vd {
+			IndexDomain: (i_tour,i_driver,i_weeks,i_day);
+			Range: binary;
+		}
+		Variable v_Vf {
+			IndexDomain: (i_tour,i_driver,i_weeks,i_day);
+			Range: binary;
+		}
+		Variable v_dedicated_fleet_cost {
+			Range: free;
+			Definition: {
+				sum((i_location1, i_location2, i_driver, i_day,i_weeks,i_tour) | (i_location1,i_location2) in s_Lanes ,
+				     p_cost(i_location1, i_location2)*v_X(i_location1, i_location2, i_driver, i_day,i_weeks,i_tour))
+			}
+		}
+		Variable v_carriers_not_use_cost {
+			Range: free;
+			Definition: (p_Fleet_size*card(s_Weeks) - sum((i_driver,i_weeks),v_D(i_driver,i_weeks)))*p_min_weekly_revenue;
+		}
+		Variable v_open_market_cost {
+			Range: free;
+			Definition: {
+				sum((i_mill,i_customer,i_weeks),
+				   (p_cost(i_mill,i_customer)+p_additional_cost(i_mill,i_customer)*p_dist(i_mill,i_customer))*v_Alpha(i_mill,i_customer,i_weeks))
+			}
+		}
+		Variable Z {
+			Range: free;
+			Definition: v_dedicated_fleet_cost +v_open_market_cost +v_carriers_not_use_cost;
+		}
+		MathematicalProgram Model_declaration {
+			Objective: Z;
+			Direction: minimize;
+			Constraints: AllConstraints;
+			Variables: AllVariables;
+			Type: Automatic;
+		}
+	}
+	DeclarationSection Post_Solve {
+		Set s_Orders {
+			Index: i_order;
+		}
+		ElementParameter p_order_customer {
+			IndexDomain: i_order;
+			Range: s_Customers;
+		}
+		ElementParameter p_order_mill {
+			IndexDomain: i_order;
+			Range: s_Mills;
+		}
+		ElementParameter p_order_week {
+			IndexDomain: i_order;
+			Range: s_Weeks;
+		}
+		ElementParameter p_order_delivered_by {
+			IndexDomain: i_order;
+			Range: s_Drivers;
+		}
+		Parameter p_order_delivered_day {
+			IndexDomain: i_order;
+			Range: integer;
+		}
+		Parameter p_order_delivered_sequence {
+			IndexDomain: i_order;
+			Range: integer;
+		}
+		Parameter p_order_delivered_tour {
+			IndexDomain: i_order;
+			Range: integer;
+		}
+		Parameter p_KPI_nb_orders_dedicated {
+			Definition: count(i_order | p_order_status(i_order) = 'Dedicated');
+		}
+		Parameter p_KPI_nb_orders_OM {
+			Definition: card(s_Orders) - p_KPI_nb_orders_dedicated;
+		}
+		Parameter p_KPI_pct_OM {
+			Range: [0, 100];
+			Definition: if card(s_Orders) > 0 then (p_KPI_nb_orders_OM / card(s_Orders)) * 100 else 0 endif;
+		}
+		Parameter p_KPI_avg_active_drivers {
+			Definition: if card(s_Weeks) > 0 then sum((i_driver,i_weeks), v_D(i_driver,i_weeks)) / card(s_Weeks) else 0 endif;
+		}
+		Parameter p_KPI_total_fleet_dist {
+			Definition: sum(i_weeks, v_Total_dist_w(i_weeks));
+		}
+		Parameter p_KPI_deadhead_dist {
+			Definition: p_KPI_total_fleet_dist - sum(i_weeks, v_Total_dist_w_ord(i_weeks));
+		}
+		Parameter p_KPI_deadhead_pct {
+			Range: [0, 100];
+			Definition: if p_KPI_total_fleet_dist > 0 then (p_KPI_deadhead_dist / p_KPI_total_fleet_dist) * 100 else 0 endif;
+		}
+		ElementParameter p_order_status {
+			IndexDomain: i_order;
+			Range: s_Orders_status;
+		}
+		ElementParameter p_filter_status {
+			Range: s_Orders_status;
+		}
+		Set s_Orders_status {
+			Index: i_status;
+			Definition: {
+				{ 'Dedicated', 'Open Market' }
+			}
+		}
+		Set s_filtered_orders {
+			SubsetOf: s_Orders;
+			Index: i_filtered_order;
+			Definition: {
+				{ i_order |
+				       ( p_filter_status = '' OR p_order_status(i_order) = p_filter_status )
+				       AND
+				       ( Carrier = '' OR p_order_delivered_by(i_order) = Carrier )
+				       AND
+				       ( Week = '' OR p_order_week(i_order) = Week )
+				       AND
+				       ( Day = '' OR p_order_delivered_day(i_order) = Day )
+				   }
+			}
+		}
+	}
+	Section UI {
+		Section Workflow {
+			DeclarationSection Workflow_Declaration {
+				StringParameter MainWorkflow {
+					IndexDomain: (webui::indexWorkflowOrder,webui::indexWorkflowSpec);
+					Definition: {
+						data{
+							('1', 'title'): "Workflow"
+						}
+					}
+				}
+				StringParameter MainWorkflowSteps {
+					IndexDomain: (webui::indexWorkflowOrder,webui::indexNoOfPages,webui::indexWorkflowPageSpec);
+					Definition: {
+						{
+						  ( '1', 1, 'displayText'       ) : "Data",
+						  ( '1', 1, 'icon'              ) : "aimms-database-export",
+						  ( '1', 1, 'pageId'            ) : FormatString("%e", page_Data),
+						  ( '1', 1, 'tooltip'           ) : "",
+						  ( '1', 1, 'workflowPageState' ) : "Active",
+						  ( '1', 1, 'pageDataState'     ) : "",
+						  ( '1', 1, 'redirectPageId'    ) : "",
+						
+						  ( '1', 10, 'displayText'       ) : "Control Panel",
+						  ( '1', 10, 'icon'              ) : "aimms-cog",
+						  ( '1', 10, 'pageId'            ) : FormatString("%e", page_ControlPanel),
+						  ( '1', 10, 'tooltip'           ) : "",
+						  ( '1', 10, 'workflowPageState' ) : "Active",
+						  ( '1', 10, 'pageDataState'     ) : "",
+						  ( '1', 10, 'redirectPageId'    ) : "",
+						
+						  ( '1', 20, 'displayText'       ) : "Results",
+						  ( '1', 20, 'icon'              ) : "aimms-calculator",
+						  ( '1', 20, 'pageId'            ) : FormatString("%e", page_Results),
+						  ( '1', 20, 'tooltip'           ) : "",
+						  ( '1', 20, 'workflowPageState' ) : "Active",
+						  ( '1', 20, 'pageDataState'     ) : "",
+						  ( '1', 20, 'redirectPageId'    ) : ""
+						}
+					}
+				}
+				ElementParameter page_Data {
+					Range: webui::AllPageIds;
+					Definition: 'data';
+				}
+				ElementParameter page_ControlPanel {
+					Range: webui::AllPageIds;
+					Definition: 'control_panel';
+				}
+				ElementParameter page_Results {
+					Range: webui::AllPageIds;
+					Definition: 'results';
+				}
+			}
+		}
+		Section Map {
+			DeclarationSection Map_Declaration {
+				StringParameter Map_Icon {
+					IndexDomain: i_location;
+					Definition: "aimms-location";
+				}
+				Parameter Map_IconSize {
+					IndexDomain: i_location;
+					Definition: 5;
+				}
+				ElementParameter Carrier {
+					Range: s_Drivers;
+				}
+				ElementParameter Week {
+					Range: s_Weeks;
+				}
+				ElementParameter Day {
+					Range: s_Days;
+				}
+				ElementParameter Tour {
+					Range: s_Tours;
+				}
+				Parameter p_arc_alpha {
+					IndexDomain: (i_mill,i_customer) | (i_mill,i_customer) in s_Lanes;
+					Definition: v_Alpha(i_mill,i_customer,Week);
+				}
+				Parameter Arc_Label {
+					IndexDomain: (i_location1,i_location2) |(i_location1,i_location2) in s_Lanes;
+					Definition: 4;
+				}
+				StringParameter Arc_Label_X {
+					IndexDomain: (i_location1,i_location2) | (i_location1,i_location2) in s_Lanes;
+					Definition: p_dist(i_location1,i_location2);
+				}
+				Parameter p_arc {
+					IndexDomain: (i_location1,i_location2) | (i_location1,i_location2) in s_Lanes;
+					Definition: {
+						if Tour <> 0 then
+						       if Day <> 0 then
+						           v_X(i_location1, i_location2, Carrier, Day, Week, Tour)
+						       else
+						           sum(i_day, v_X(i_location1, i_location2, Carrier, i_day, Week, Tour))
+						       endif
+						   else
+						       0
+						   endif
+					}
+				}
+			}
+		}
+		Section Page_Actions {
+			DeclarationSection Page_Action_Declaration {
+				StringParameter PA_DataUpload {
+					IndexDomain: webui::indexPageActionSpec;
+					Definition: {
+						{   ( 'displaytext' ) : "Upload Data",
+						    ( 'procedure' )   : "ReadInputData",
+						    ( 'state' )       : "active",
+						    ( 'icon' )        : "aimms-database"
+						}
+					}
+				}
+			}
+		}
+	}
+	Procedure MainInitialization {
+		Comment: "Add initialization statements here that do NOT require any library being initialized already.";
+	}
+	Procedure PostMainInitialization {
+		Body: {
+			! Specify nice translations for version identifiers as they are used in the UI.
+			 webui::IdentifierElementText('i_location1') := "From Location";
+			 webui::IdentifierElementText('i_location2') := "To Location";
+			 webui::IdentifierElementText('p_l_of_d') := "Carrier Location";
+			 webui::IdentifierElementText('p_cost') := "Lane Cost";
+			 webui::IdentifierElementText('p_dist') := "Lane Mileage";
+			 webui::IdentifierElementText('p_ord') := "Order Due Week";
+			 webui::IdentifierElementText('i_driver') := "Carriers";
+			 webui::IdentifierElementText('i_mill') := "Mills";
+			 webui::IdentifierElementText('i_customer') := "Customers";
+			 webui::IdentifierElementText('i_weeks') := "Weeks";
+			 webui::IdentifierElementText('i_day') := "Day";
+			 webui::IdentifierElementText('v_Beta') := "Driving Day";
+			 webui::IdentifierElementText('p_deadhead_percentage') := "Deadhead Percentage";
+			 webui::IdentifierElementText('p_max_final_lane') := "Final load distance from driver's home";
+			 webui::IdentifierElementText('p_max_daily_dist') := "Maximum mileage per day";
+			 webui::IdentifierElementText('p_min_weekly_revenue') := "Mimimum weekly revenue";
+			 webui::IdentifierElementText('p_Fleet_size') := "Fleet size";
+			webui::IdentifierElementText('p_KPI_nb_orders_dedicated') := "Dedicated Orders";
+			webui::IdentifierElementText('p_KPI_nb_orders_OM')        := "Open Market Oders";
+			webui::IdentifierElementText('p_KPI_avg_active_drivers')  := "Carriers activated (mean/week)";
+			webui::IdentifierElementText('p_KPI_deadhead_pct')  := "Deadhead percentage";
+			webui::IdentifierElementText('p_KPI_total_fleet_dist')  := "Total fleet dist";
+			webui::IdentifierElementText('s_Orders')  := "Orders";
+			webui::IdentifierElementText('p_order_status')  := "Status";
+			webui::IdentifierElementText('p_order_week')  := "Week";
+			webui::IdentifierElementText('p_order_delivered_day')  := "Delivered day";
+			webui::IdentifierElementText('p_order_delivered_by')  := "Carrier";
+			webui::IdentifierElementText('v_open_market_cost')  := "Open Market Cost";
+			webui::IdentifierElementText('v_dedicated_fleet_cost')  := "Dedicated Fleet Cost";
+			webui::IdentifierElementText('v_carriers_not_use_cost')  := "Non-activated drivers Cost";
+		}
+		Comment: {
+			"Add initialization statements here that require that the libraries are already initialized properly,
+			or add statements that require the Data Management module to be initialized."
+		}
+	}
+	Procedure MainExecution {
+		Body: {
+			option MIP_Time_Limit := 1300;
+			empty v_X, v_V,v_D, v_Vd, v_Vf, v_Beta, v_Alpha, v_Pos, v_Vis,
+			     v_Total_dist_w, v_Total_dist_w_ord;
+			v_D(i_driver,i_weeks).priority := 1000;
+			option MIP_Relative_Optimality_Tolerance = 0.015; 
+			
+			v_X(i_location1, i_location2, i_driver, i_day, i_weeks, i_tour).nonvar    := 1;
+			v_V(i_tour, i_driver, i_weeks).nonvar    := 1;
+			v_Vd(i_tour, i_driver, i_weeks, i_day).nonvar   := 1;
+			v_Vf(i_tour, i_driver, i_weeks, i_day).nonvar   := 1;
+			v_Beta(i_driver, i_day, i_weeks).nonvar := 1;
+			v_Alpha(i_mill, i_customer, i_weeks).nonvar:= 1;
+			v_D(i_driver, i_weeks).nonvar    := 1;
+			v_Vis(i_location, i_driver, i_tour, i_weeks).nonvar  := 1;
+			v_Pos(i_location, i_driver, i_tour, i_weeks).nonvar  := 1;
+			v_Total_dist_w(i_weeks).nonvar     := 1;
+			v_Total_dist_w_ord(i_weeks).nonvar := 1;
+			
+			for (i_weeks in s_Weeks) do
+			p_current_week := i_weeks;
+			v_X(i_location1, i_location2, i_driver, i_day, i_weeks, i_tour).nonvar    := 0;
+			v_V(i_tour, i_driver, i_weeks).nonvar    := 0;
+			v_Vd(i_tour, i_driver, i_weeks, i_day).nonvar   := 0;
+			v_Vf(i_tour, i_driver, i_weeks, i_day).nonvar   := 0;
+			v_Beta(i_driver, i_day, i_weeks).nonvar := 0;
+			v_Alpha(i_mill, i_customer, i_weeks).nonvar:= 0;
+			v_D(i_driver, i_weeks).nonvar    := 0;
+			v_Vis(i_location, i_driver, i_tour, i_weeks).nonvar  := 0;
+			v_Pos(i_location, i_driver, i_tour, i_weeks).nonvar  := 0;
+			v_Total_dist_w(i_weeks).nonvar     := 0;
+			v_Total_dist_w_ord(i_weeks).nonvar := 0;
+			
+			solve Model_declaration;
+			v_X(i_location1, i_location2, i_driver, i_day, i_weeks, i_tour).nonvar    := 1;
+			v_V(i_tour, i_driver, i_weeks).nonvar    := 1;
+			v_Vd(i_tour, i_driver, i_weeks, i_day).nonvar   := 1;
+			v_Vf(i_tour, i_driver, i_weeks, i_day).nonvar   := 1;
+			v_Beta(i_driver, i_day, i_weeks).nonvar := 1;
+			v_Alpha(i_mill, i_customer, i_weeks).nonvar:= 1;
+			v_D(i_driver, i_weeks).nonvar    := 1;
+			v_Vis(i_location, i_driver, i_tour, i_weeks).nonvar  := 1;
+			v_Pos(i_location, i_driver, i_tour, i_weeks).nonvar  := 1;
+			v_Total_dist_w(i_weeks).nonvar     := 1;
+			v_Total_dist_w_ord(i_weeks).nonvar := 1;
+			endfor;
+			
+			v_X(i_location1, i_location2, i_driver, i_day, i_weeks, i_tour).nonvar    := 0;
+			v_V(i_tour, i_driver, i_weeks).nonvar    := 0;
+			v_Vd(i_tour, i_driver, i_weeks, i_day).nonvar   := 0;
+			v_Vf(i_tour, i_driver, i_weeks, i_day).nonvar   := 0;
+			v_Beta(i_driver, i_day, i_weeks).nonvar := 0;
+			v_Alpha(i_mill, i_customer, i_weeks).nonvar:= 0;
+			v_D(i_driver, i_weeks).nonvar    := 0;
+			v_Vis(i_location, i_driver, i_tour, i_weeks).nonvar  := 0;
+			v_Pos(i_location, i_driver, i_tour, i_weeks).nonvar  := 0;
+			v_Total_dist_w(i_weeks).nonvar     := 0;
+			v_Total_dist_w_ord(i_weeks).nonvar := 0;
+			py::run_python_script("post_solve.py");
+		}
+	}
+	Procedure PreMainTermination {
+		Body: {
+			return DataManagementExit();
+		}
+		Comment: {
+			"Add termination statements here that require all libraries to be still alive.
+			Return 1 if you allow the termination sequence to continue.
+			Return 0 if you want to cancel the termination sequence."
+		}
+	}
+	Procedure MainTermination {
+		Body: {
+			return 1;
+		}
+		Comment: {
+			"Add termination statements here that do not require all libraries to be still alive.
+			Return 1 to allow the termination sequence to continue.
+			Return 0 if you want to cancel the termination sequence.
+			It is recommended to only use the procedure PreMainTermination to cancel the termination sequence and let this procedure always return 1."
+		}
+	}
+	Section Quantities_and_Units {
+		Comment: {
+			"This section contains all the units and quantities that are added automatically by AIMMS.
+			It is recommended to declare all your quantities here."
+		}
+		Quantity SI_Time_Duration {
+			BaseUnit: s;
+			Conversions: minute->s : #-># * 60;
+			Comment: {
+				"Expresses the value for the duration of periods.
+				
+				The unit s has been added automatically because it is a required unit for AimmsWebUI.
+				
+				The unit minute has been added automatically because it is a required unit for AimmsWebUI."
+			}
+		}
+	}
+}

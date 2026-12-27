@@ -1,0 +1,19 @@
+﻿* AIMMS
+Case_compatibility Aimms_4_80
+rounding_compatibility Aimms_3_7
+time_limit 1300
+use_UTC_forCaseAndStartEndDate 1
+* CBC 2.9
+* COPT 7.2
+* CPLEX 22.1
+"CPLEX 22.1".MIP_emphasis 2
+* CPOptimizer 22.1
+* GUROBI 13.0
+* IPOPT 3.11
+* MINOS
+* ODH-CPLEX 5.3
+* PATH 4.7
+* SNOPT 7.2
+* NETSOL
+* Environment
+Default_UI 0

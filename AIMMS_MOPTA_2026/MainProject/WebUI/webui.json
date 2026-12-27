@@ -1,0 +1,1072 @@
+{
+  "application": {
+    "aimms.widget.type": {
+      "literal": "application"
+    },
+    "browser.language": {
+      "aimms": {
+        "contents": [
+          "webui::ClientBrowserLanguage"
+        ]
+      }
+    },
+    "browser.name": {
+      "aimms": {
+        "contents": [
+          "webui::ClientBrowserName"
+        ]
+      }
+    },
+    "browser.timezone": {
+      "aimms": {
+        "contents": [
+          "webui::BrowserTimeZone"
+        ]
+      }
+    },
+    "ignoredst": {
+      "aimms": {
+        "contents": [
+          "webui::IgnoreDST"
+        ]
+      }
+    },
+    "pages": {
+      "literal": {
+        "name": "root",
+        "slug": "root",
+        "children": [
+          {
+            "name": "Main Project",
+            "slug": "main_project",
+            "children": [
+              {
+                "name": "Data",
+                "type": "pagev2-grid",
+                "slug": "data",
+                "children": []
+              },
+              {
+                "name": "Control Panel",
+                "type": "pagev2-grid",
+                "slug": "control_panel",
+                "children": []
+              },
+              {
+                "name": "Results",
+                "type": "pagev2-grid",
+                "slug": "results",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "theme.classic": {
+      "literal": "NOT_ALLOWED"
+    },
+    "timezone": {
+      "aimms": {
+        "contents": [
+          "webui::DisplayTimeZone"
+        ]
+      }
+    },
+    "workflows.configuration": {
+      "literal": {
+        "identifier": "MainWorkflowSteps",
+        "slice": [
+          {
+            "index": "webui::indexWorkflowOrder",
+            "type": "free",
+            "value": "webui::indexWorkflowOrder"
+          },
+          {
+            "index": "webui::indexNoOfPages",
+            "type": "free",
+            "value": "webui::indexNoOfPages"
+          },
+          {
+            "index": "webui::indexWorkflowPageSpec",
+            "type": "free",
+            "value": "webui::indexWorkflowPageSpec"
+          }
+        ]
+      }
+    },
+    "workflows.information": {
+      "aimms": {
+        "contents": [
+          "MainWorkflow"
+        ],
+        "slices": [
+          {
+            "identifier": "MainWorkflow",
+            "slice": [
+              {
+                "index": "webui::indexWorkflowOrder",
+                "type": "free",
+                "value": "webui::indexWorkflowOrder"
+              },
+              {
+                "index": "webui::indexWorkflowSpec",
+                "type": "free",
+                "value": "webui::indexWorkflowSpec"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "version": "4.67.0",
+  "pages/results": {
+    "aimms.widget.type": {
+      "literal": "pagev2-grid"
+    },
+    "bindings": {
+      "literal": [
+        {
+          "widgetUri": "map",
+          "gridArea": "area-a",
+          "dndId": "area-amap0"
+        },
+        {
+          "widgetUri": "Total cost repartition",
+          "gridArea": "area-b",
+          "dndId": "area-bTotal cost repartition1"
+        },
+        {
+          "widgetUri": "KPI",
+          "gridArea": "area-b",
+          "dndId": "area-bKPI2"
+        },
+        {
+          "widgetUri": "Orders details",
+          "gridArea": "area-d",
+          "dndId": "area-dOrders details3"
+        },
+        {
+          "widgetUri": "Carrier Work days",
+          "gridArea": "area-c",
+          "dndId": "area-cCarrier Work days4"
+        },
+        {
+          "widgetUri": "Week",
+          "gridArea": "area-c",
+          "dndId": "area-cWeek5"
+        },
+        {
+          "widgetUri": "Week_1",
+          "gridArea": "area-c",
+          "dndId": "area-cWeek_16"
+        },
+        {
+          "widgetUri": "Week_2",
+          "gridArea": "area-c",
+          "dndId": "area-cWeek_27"
+        },
+        {
+          "widgetUri": "Week_3",
+          "gridArea": "area-c",
+          "dndId": "Unassigned widgetsWeek_38"
+        }
+      ]
+    },
+    "layoutId": {
+      "literal": "Layout5"
+    },
+    "widgets": {
+      "literal": [
+        {
+          "uri": "map",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Total cost repartition",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "KPI",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Orders details",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Carrier Work days",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Week",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Week_1",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Week_2",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Week_3",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        }
+      ]
+    }
+  },
+  "widgets/map": {
+    "aimms.widget.type": {
+      "literal": "map-v2"
+    },
+    "arcs.__display_order__": {
+      "literal": [
+        "arcs.0"
+      ]
+    },
+    "arcs.0": {
+      "aimms": {
+        "contents": [
+          "p_arc"
+        ],
+        "slices": [
+          {
+            "identifier": "p_arc",
+            "slice": [
+              {
+                "index": "i_location1",
+                "type": "free",
+                "value": "i_location1"
+              },
+              {
+                "index": "i_location2",
+                "type": "free",
+                "value": "i_location2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "arcs.0.value": {
+      "literal": {
+        "identifier": "p_arc",
+        "slice": [
+          {
+            "index": "i_location1",
+            "type": "free",
+            "value": "i_location1"
+          },
+          {
+            "index": "i_location2",
+            "type": "free",
+            "value": "i_location2"
+          }
+        ]
+      }
+    },
+    "center.latitude": {
+      "literal": 32.34883300253947
+    },
+    "center.longitude": {
+      "literal": -84.35692927458514
+    },
+    "name": {
+      "literal": "map"
+    },
+    "nodes.__display_order__": {
+      "literal": [
+        "nodes.0"
+      ]
+    },
+    "nodes.0": {
+      "aimms": {
+        "contents": [
+          "p_longitude",
+          "p_latitude",
+          "Map_IconSize",
+          "Map_Icon"
+        ],
+        "slices": [
+          {
+            "identifier": "p_longitude",
+            "slice": [
+              {
+                "index": "i_location",
+                "type": "free",
+                "value": "i_location"
+              }
+            ]
+          },
+          {
+            "identifier": "p_latitude",
+            "slice": [
+              {
+                "index": "i_location",
+                "type": "free",
+                "value": "i_location"
+              }
+            ]
+          },
+          {
+            "identifier": "Map_IconSize",
+            "slice": [
+              {
+                "index": "l",
+                "type": "free",
+                "value": "l"
+              }
+            ]
+          },
+          {
+            "identifier": "Map_Icon",
+            "slice": [
+              {
+                "index": "l",
+                "type": "free",
+                "value": "l"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "nodes.0.icon": {
+      "literal": {
+        "identifier": "Map_Icon",
+        "slice": [
+          {
+            "index": "l",
+            "type": "free",
+            "value": "l"
+          }
+        ]
+      }
+    },
+    "nodes.0.index": {
+      "literal": {
+        "identifier": "i_location"
+      }
+    },
+    "nodes.0.latitude": {
+      "literal": {
+        "identifier": "p_latitude",
+        "slice": [
+          {
+            "index": "i_location",
+            "type": "free",
+            "value": "i_location"
+          }
+        ]
+      }
+    },
+    "nodes.0.longitude": {
+      "literal": {
+        "identifier": "p_longitude",
+        "slice": [
+          {
+            "index": "i_location",
+            "type": "free",
+            "value": "i_location"
+          }
+        ]
+      }
+    },
+    "nodes.0.size": {
+      "literal": {
+        "identifier": "Map_IconSize",
+        "slice": [
+          {
+            "index": "l",
+            "type": "free",
+            "value": "l"
+          }
+        ]
+      }
+    },
+    "views": {
+      "literal": {}
+    },
+    "zoom": {
+      "literal": 6.9787237907389335
+    }
+  },
+  "pages/data": {
+    "aimms.widget.type": {
+      "literal": "pagev2-grid"
+    },
+    "bindings": {
+      "literal": [
+        {
+          "widgetUri": "carrier_location",
+          "gridArea": "area-a",
+          "dndId": "area-acarrier_location0"
+        },
+        {
+          "widgetUri": "lane_data",
+          "gridArea": "area-a",
+          "dndId": "area-alane_data1"
+        },
+        {
+          "widgetUri": "order_data",
+          "gridArea": "area-b",
+          "dndId": "Unassigned widgetsorder_data"
+        }
+      ]
+    },
+    "layoutId": {
+      "literal": "Layout1"
+    },
+    "primarypageaction": {
+      "aimms": {
+        "contents": [
+          "PA_DataUpload"
+        ],
+        "slices": [
+          {
+            "identifier": "PA_DataUpload",
+            "slice": [
+              {
+                "index": "webui::indexPageActionSpec",
+                "type": "free",
+                "value": "webui::indexPageActionSpec"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "widgets": {
+      "literal": [
+        {
+          "uri": "carrier_location",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "lane_data",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "order_data",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        }
+      ]
+    }
+  },
+  "widgets/carrier_location": {
+    "aimms.widget.type": {
+      "literal": "table"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_l_of_d"
+        ]
+      }
+    },
+    "contents.partition": {
+      "literal": {
+        "rowHeader": [
+          "l"
+        ],
+        "colHeader": [
+          "<IDENTIFIER-SET>"
+        ],
+        "aggregated": []
+      }
+    },
+    "custom.column.widths": {
+      "literal": [
+        {
+          "type": "rowHeader",
+          "colKey": "l",
+          "width": 28.35
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "CarrierLocation"
+          },
+          "width": 41
+        }
+      ]
+    },
+    "name": {
+      "literal": "carrier_location"
+    },
+    "title": {
+      "literal": "Carrier Locations"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/lane_data": {
+    "aimms.widget.type": {
+      "literal": "table"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_cost",
+          "p_dist"
+        ]
+      }
+    },
+    "contents.partition": {
+      "literal": {
+        "rowHeader": [
+          "l_from",
+          "l_to"
+        ],
+        "colHeader": [
+          "<IDENTIFIER-SET>"
+        ],
+        "aggregated": []
+      }
+    },
+    "custom.column.widths": {
+      "literal": [
+        {
+          "type": "rowHeader",
+          "colKey": "l_to",
+          "width": 34.52
+        },
+        {
+          "type": "rowHeader",
+          "colKey": "l_from",
+          "width": 29.79
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "LaneCost"
+          },
+          "width": 27.7
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "LaneMileage"
+          },
+          "width": 27.7
+        }
+      ]
+    },
+    "name": {
+      "literal": "lane_data"
+    },
+    "title": {
+      "literal": "Lane Data"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/order_data": {
+    "aimms.widget.type": {
+      "literal": "table"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_ord"
+        ]
+      }
+    },
+    "contents.partition": {
+      "literal": {
+        "rowHeader": [
+          "n",
+          "l_from",
+          "l_to"
+        ],
+        "colHeader": [
+          "<IDENTIFIER-SET>"
+        ],
+        "aggregated": []
+      }
+    },
+    "custom.column.widths": {
+      "literal": [
+        {
+          "type": "rowHeader",
+          "colKey": "n",
+          "width": 31.43
+        },
+        {
+          "type": "rowHeader",
+          "colKey": "l_from",
+          "width": 30.82
+        },
+        {
+          "type": "rowHeader",
+          "colKey": "l_to",
+          "width": 27.32
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "OrderDueDate"
+          },
+          "width": 28.76
+        }
+      ]
+    },
+    "name": {
+      "literal": "order_data"
+    },
+    "title": {
+      "literal": "Order Data"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "pages/control_panel": {
+    "bindings": {
+      "literal": [
+        {
+          "widgetUri": "Solve",
+          "gridArea": "area-b",
+          "dndId": "Unassigned widgetsSolve5"
+        },
+        {
+          "widgetUri": "Deadhead percentage",
+          "gridArea": "area-a",
+          "dndId": "area-aDeadhead percentage0"
+        },
+        {
+          "widgetUri": "Deadhead percentage_1",
+          "gridArea": "area-a",
+          "dndId": "area-aDeadhead percentage_11"
+        },
+        {
+          "widgetUri": "Deadhead percentage_2",
+          "gridArea": "area-a",
+          "dndId": "area-aDeadhead percentage_22"
+        },
+        {
+          "widgetUri": "Deadhead percentage_3",
+          "gridArea": "area-a",
+          "dndId": "area-aDeadhead percentage_33"
+        },
+        {
+          "widgetUri": "Deadhead percentage_4",
+          "gridArea": "area-a",
+          "dndId": "area-aDeadhead percentage_44"
+        }
+      ]
+    },
+    "widgets": {
+      "literal": [
+        {
+          "uri": "Deadhead percentage",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Deadhead percentage_1",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Deadhead percentage_2",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Deadhead percentage_3",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Deadhead percentage_4",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        },
+        {
+          "uri": "Solve",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        }
+      ]
+    },
+    "aimms.widget.type": {
+      "literal": "pagev2-grid"
+    }
+  },
+  "widgets/Deadhead percentage": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_deadhead_percentage"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Deadhead percentage"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Deadhead percentage_1": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_max_final_lane"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Final load distance"
+    },
+    "views": {
+      "literal": {}
+    },
+    "views.__display_order__": {
+      "literal": [
+        "views.0",
+        "views.1"
+      ]
+    },
+    "views.0.type": {
+      "literal": "view"
+    },
+    "views.1.type": {
+      "literal": "template"
+    }
+  },
+  "widgets/Deadhead percentage_2": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_max_daily_dist"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Maximum mileage"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Deadhead percentage_3": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_min_weekly_revenue"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Minimum weekly revenue"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Deadhead percentage_4": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_Fleet_size"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Fleet size"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Solve": {
+    "action": {
+      "literal": {
+        "type": "procedure",
+        "value": "MainExecution"
+      }
+    },
+    "aimms.widget.type": {
+      "literal": "button"
+    },
+    "name": {
+      "literal": "Solve"
+    },
+    "title": {
+      "literal": "Solve"
+    }
+  },
+  "widgets/Total cost repartition": {
+    "aimms.widget.type": {
+      "literal": "barchart"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "v_open_market_cost",
+          "v_dedicated_fleet_cost",
+          "v_carriers_not_use_cost"
+        ]
+      }
+    },
+    "name": {
+      "literal": "Total cost repartition"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/KPI": {
+    "aimms.widget.type": {
+      "literal": "scalar"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "p_KPI_nb_orders_dedicated",
+          "p_KPI_nb_orders_OM",
+          "p_KPI_avg_active_drivers",
+          "p_KPI_deadhead_pct",
+          "p_KPI_total_fleet_dist"
+        ]
+      }
+    },
+    "name": {
+      "literal": "KPI"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Orders details": {
+    "aimms.widget.type": {
+      "literal": "table"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "s_Orders",
+          "p_order_status",
+          "p_order_week",
+          "p_order_delivered_day",
+          "p_order_delivered_by"
+        ]
+      }
+    },
+    "contents.partition": {
+      "literal": {
+        "rowHeader": [
+          "i_order"
+        ],
+        "colHeader": [
+          "<IDENTIFIER-SET>"
+        ],
+        "aggregated": []
+      }
+    },
+    "custom.column.widths": {
+      "literal": [
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "p_order_status"
+          },
+          "width": 19.71
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "p_order_delivered_day"
+          },
+          "width": 25.49
+        },
+        {
+          "type": "colHeader",
+          "colKey": {
+            "<IDENTIFIER-SET>": "p_order_delivered_by"
+          },
+          "width": 22.82
+        }
+      ]
+    },
+    "name": {
+      "literal": "Orders details"
+    },
+    "views": {
+      "literal": {}
+    },
+    "views.__display_order__": {
+      "literal": [
+        "views.0"
+      ]
+    },
+    "views.0.type": {
+      "literal": "view"
+    }
+  },
+  "widgets/Carrier Work days": {
+    "aimms.widget.type": {
+      "literal": "table"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "v_Beta"
+        ]
+      }
+    },
+    "contents.partition": {
+      "literal": {
+        "rowHeader": [
+          "<IDENTIFIER-SET>",
+          "i_driver"
+        ],
+        "colHeader": [
+          "i_weeks",
+          "i_day"
+        ],
+        "aggregated": []
+      }
+    },
+    "name": {
+      "literal": "Carrier Work days"
+    },
+    "views": {
+      "literal": {}
+    }
+  },
+  "widgets/Week": {
+    "aimms.widget.type": {
+      "literal": "selectionbox-v2"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "Week"
+        ],
+        "slices": []
+      }
+    },
+    "name": {
+      "literal": "Week"
+    }
+  },
+  "widgets/Week_1": {
+    "aimms.widget.type": {
+      "literal": "selectionbox-v2"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "Carrier"
+        ],
+        "slices": []
+      }
+    },
+    "name": {
+      "literal": "Carrier"
+    }
+  },
+  "widgets/Week_2": {
+    "aimms.widget.type": {
+      "literal": "selectionbox-v2"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "Tour"
+        ],
+        "slices": []
+      }
+    },
+    "name": {
+      "literal": "Tour"
+    }
+  },
+  "widgets/Week_3": {
+    "aimms.widget.type": {
+      "literal": "selectionbox-v2"
+    },
+    "contents": {
+      "aimms": {
+        "contents": [
+          "Day"
+        ],
+        "slices": []
+      }
+    },
+    "name": {
+      "literal": "Day"
+    }
+  }
+}

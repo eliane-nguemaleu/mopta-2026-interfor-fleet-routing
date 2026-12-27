@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+backup/
+log/
+PROTemp/
+*.xlsx
+!AIMMS-MOPTA Interfor data.xlsx
+*.pdf
+*.docx
+*.log
+diagnostic.txt
+.env*
+.DS_Store
+*.dmp
+*.sta
+*.nch
+*diagnostic*.txt
