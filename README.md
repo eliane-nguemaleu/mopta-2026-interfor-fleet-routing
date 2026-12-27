@@ -26,13 +26,13 @@ I built a mixed-integer linear model in AIMMS, solved it with CPLEX and used Pyt
 | 100 miles | 70 | 93% | 15 |
 | 800 miles | 120 | 88% | 19 |
 
-Source: finals slides 7, 11 and 15. Order counts follow from the reported shares. These are scenario estimates, not realized savings. The figures have not been reproduced from this source snapshot.
+Source: finals slides 7, 11 and 15. Order counts follow from the reported shares. These are scenario estimates, not realized savings. The archived settings differ from those used in these runs. See [replication notes](ERRATA.md).
 
 ## Study design and results
 
 Each configuration links to its source material, workbooks and available diagnostics. The study covers 1,000 orders across two weeks. Objectives include applicable penalties. Time settings are per weekly solve.
 
-**Experiment sequence.** The author changed the slack bounds directly in AIMMS. Both 01 runs preceded the implementation of the greedy Python heuristic. The 02 runs tested that heuristic on the 350-mile setting. The table lists historical settings. The archived experimental project contains the later heuristic and currently sets both slack bounds to 10 miles.
+**Experiment sequence.** In the first two soft-cap runs (01), I varied the slack bounds directly in AIMMS before developing the greedy Python heuristic. I then tested the heuristic at the 350-mile setting (02). The table lists historical settings. The archived experimental project contains the later heuristic and currently sets both slack bounds to 10 miles.
 
 | Configuration | Historical setting | Fleet orders | Open market | Penalty | Total cost |
 |---|---|---:|---:|---:|---:|
@@ -48,12 +48,12 @@ The hard-cap plan had the lowest observed objective. These runs compare feasible
 
 The competition model limits each carrier to one out-and-back tour per week. This limits routing flexibility. The solve prioritizes branching on carrier activation variables (priority 1,000). A branching priority guides search without supplying an initial solution.
 
-The hard-cap base case uses no custom initialization heuristic. Slide 13 separately evaluates soft distance limits before and after the greedy heuristic was added. In both greedy runs, the start yielded a solution in week 3 only. Neither soft variant improved on the base objective in those runs. See the [experimental Python heuristic](experiments/soft-caps/initial_solution.py) and [run details and corrections](ERRATA.md).
+The hard-cap base case uses no custom initialization heuristic. Slide 13 compares the soft-cap runs with and without the greedy heuristic. In both greedy runs, the start yielded a solution in week 3 only. Neither soft variant improved on the base objective in those runs. See the [experimental Python heuristic](experiments/soft-caps/initial_solution.py) and [run details and corrections](ERRATA.md).
 
 ## From orders to decisions
 
 1. [Python input preparation](AIMMS_MOPTA_2026/read_input_data.py) groups orders by ISO delivery week and separates mills, customer sites and carrier homes even when they share a city.
-2. [AIMMS formulation](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) solves a mixed-integer linear program one week at a time with CPLEX. The author confirmed a baseline time limit of 1,800 seconds per week and the model specifies a 1.5% relative optimality tolerance. To match the historical run, change MIP_Time_Limit in MainExecution from 1,300 to 1,800 in a working copy and check the CPLEX log.
+2. [AIMMS formulation](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) solves a mixed-integer linear program one week at a time with CPLEX. The baseline runs used a time limit of 1,800 seconds per week and a relative MIP optimality tolerance of 1.5%. To match the historical run, change MIP_Time_Limit in MainExecution from 1,300 to 1,800 in a working copy and check the CPLEX log.
 3. [Python reporting](AIMMS_MOPTA_2026/post_solve.py) matches dedicated movements to individual orders by origin, destination and week. Within a group it assigns sorted order IDs to available dedicated movements, then labels remaining orders as open market. This step translates the solution into dispatch records after optimization.
 4. The AIMMS WebUI and Excel report expose the resulting orders, tours and carrier metrics.
 
