@@ -1,0 +1,50 @@
+# Forest fleet routing and carrier scheduling
+
+**Éliane Nguemaleu · Université Laval · 2nd place, solo entry, AIMMS–MOPTA 2026**
+**Base cost from the workbook: $1,471,423.87.** See [cost corrections and experimental run settings](ERRATA.md) before comparing results.
+
+Which lumber deliveries should a dedicated fleet handle, and which should go to the open market? This project models that choice alongside the routes and schedules needed to serve those deliveries. The objective accounts for dedicated travel, subcontracted shipments and the cost of leaving carriers inactive.
+
+## What changes the dispatch plan?
+
+The August 2026 finals presentation reports a two-week case with **1,000 loads and 20 carriers**. The base plan assigns 70 loads to the dedicated fleet and 930 to the open market. Fifteen carriers operate at least once over the horizon. The reported final MIP gap is 1.20%.
+
+**Which rule should a planner revisit first?** Raising the maximum distance for the final return leg from 100 to 800 miles moved 50 additional orders onto the dedicated fleet and reduced modeled cost by $9,594 over two weeks. Before changing the rule, a planner would need to assess its operational purpose and check whether market rates and fleet costs include comparable expenses.
+
+| Maximum return leg | Fleet orders | Open-market share | Active carriers |
+|---|---:|---:|---:|
+| 100 miles | 70 | 93% | 15 |
+| 800 miles | 120 | 88% | 19 |
+
+Source: finals slides 7, 11 and 15. Order counts follow from the reported shares. These are scenario estimates, not realized savings. The figures have not been reproduced from this source snapshot.
+
+![AIMMS results screen with carrier route map, cost breakdown, operating indicators and order assignments](docs/results.png)
+
+*Results screen from slide 9 of the finals presentation.*
+
+## Model scope and experiments
+
+The competition model limits each carrier to one out-and-back tour per week. This limits routing flexibility. The solve prioritizes branching on carrier activation variables (priority 1,000). A branching priority guides search without supplying an initial solution.
+
+The hard-cap base case uses no custom initialization heuristic. Slide 13 separately evaluates soft distance limits with and without a MIP start. CPLEX accepted the start in week 3 only. Neither soft variant improved on the base objective in those runs. See the [experimental Python heuristic](experiments/soft-caps/initial_solution.py) and [run details and corrections](ERRATA.md).
+
+## From orders to decisions
+
+1. [Python input preparation](AIMMS_MOPTA_2026/read_input_data.py) groups orders by ISO delivery week and separates mills, customer sites and carrier homes even when they share a city.
+2. [AIMMS formulation](AIMMS_MOPTA_2026/MainProject/AIMMS-MOPTA%202026.ams) solves a mixed-integer linear program one week at a time with CPLEX. MainExecution sets a 1,300-second time limit and a 1.5% relative optimality tolerance. These settings do not guarantee the achieved gap. Slide 6 reports a different limit of 1,800 seconds per week. Verify the run settings before comparing solve times.
+3. [Python reporting](AIMMS_MOPTA_2026/post_solve.py) matches dedicated movements to individual orders by origin, destination and week. Within a group it assigns sorted order IDs to available dedicated movements, then labels remaining orders as open market. This step translates the solution into dispatch records after optimization.
+4. The AIMMS WebUI and Excel report expose the resulting orders, tours and carrier metrics.
+
+## Run the project
+
+Open AIMMS_MOPTA_2026/AIMMS_MOPTA_2026.aimms in AIMMS with CPLEX and Python Bridge available. The project references AIMMS 26.1.4.12 (x64). Python 3.13 dependencies are declared in pyproject.toml and uv.lock. If provisioning manually, run `uv sync --frozen` from the project directory.
+
+Keep the supplied workbook alongside the project file. In WebUI select **Upload Data**, then **Control Panel → Solve**. Inspect **Results** and the generated post_solve_results.xlsx. Keep generated outputs out of version control.
+
+## Data and attribution
+
+Based on the [official starter project](https://github.com/fhathorn/mopta-26) for the [Interfor challenge](https://coral.ise.lehigh.edu/mopta2026/competition/). This snapshot includes the participant's working workbook. The loader expects Locations_Edited, Order_Edited, Lanes_Edited and Carriers. Verify those tabs before replacing it with an upstream copy.
+
+## Independent checks
+
+From the repository root run `python -m unittest discover -s tests -v`. These standard-library checks exercise the original assignment function in isolation and verify workbook structure. Full optimization and UI validation require AIMMS.
