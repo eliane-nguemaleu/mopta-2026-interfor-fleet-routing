@@ -13,6 +13,10 @@ The workbook components sum to the stated total. Slide 7 also understates dedica
 
 ## Historical experiments
 
+The author adjusted the slack bounds directly in AIMMS and set the time limit under **AIMMS Options → Solvers general → Stop criteria → Time limit**. Both soft-cap comparisons (10 and 350 miles) preceded the implementation of the greedy heuristic. The subsequent 350-mile runs used the heuristic with 700 and 1,800 seconds per weekly solve.
+
+For replication, inspect the explicit MIP_Time_Limit assignment in MainExecution as well as the options dialog. Check CPXPARAM_TimeLimit in each solver log to confirm the effective setting. The archived experimental source specifies 700 seconds. The baseline discrepancy above remains unresolved.
+
 [Selected CPLEX log lines](docs/evidence) preserve solve order within each file. The table uses the final cumulative objective, not the sum of both solves. Labels come from the filenames and finals slide 13. Logged results do not establish which exact source revision produced them.
 
 | Run | Week 3 gap | Week 4 gap | Objective ($) |
@@ -22,7 +26,7 @@ The workbook components sum to the stated total. Slide 7 also understates dedica
 | Greedy experiment, 700 s setting | 12.98% | 3.50% | 1,591,030.25 |
 | Greedy experiment, 1,800 s setting | 11.18% | 3.26% | 1,569,903.08 |
 
-Slide 13 gives 3.83% for the second comparison gap. The log gives 3.82%. CPLEX processed a start in both comparison weeks without obtaining an initial solution. This is not a verified start-disabled control. In both greedy runs the first start yielded a solution, the second was retained for possible repair. No cause is established. These runs cannot isolate the effect of the heuristic.
+Slide 13 gives 3.83% for the second comparison gap. The log gives 3.82%. CPLEX processed a start in both comparison weeks without obtaining an initial solution. These messages do not establish the origin of the starts. The comparison concerns use of the custom Python heuristic. In both greedy runs the first start yielded a solution, the second was retained for possible repair. No cause is established. These runs cannot isolate the effect of the heuristic.
 
 ## Reviewing the experimental snapshot
 

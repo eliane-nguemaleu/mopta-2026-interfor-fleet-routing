@@ -11,15 +11,17 @@ Which lumber deliveries should a dedicated fleet handle, and which should go to 
 
 Each configuration links to its source material, workbooks and available diagnostics. The study covers 1,000 orders across two weeks. Objectives include applicable penalties. Time settings are per weekly solve.
 
-| Configuration | Run | Fleet orders | Open market | Penalty | Total cost |
+**Experiment sequence.** The author changed the slack bounds directly in AIMMS. Both 01 runs preceded the implementation of the greedy Python heuristic. The 02 runs tested that heuristic on the 350-mile setting. The table lists historical settings. The archived experimental project contains the later heuristic and currently sets both slack bounds to 10 miles.
+
+| Configuration | Historical setting | Fleet orders | Open market | Penalty | Total cost |
 |---|---|---:|---:|---:|---:|
 | [00 · Baseline](results/00-baseline/) | Hard limits | 70 | 93.0% | $0 | $1,471,423.87 |
-| [01 · Soft caps](results/01-soft-caps/) | 10 mi | 68 | 93.2% | $960 | $1,477,658.53 |
-| [01 · Soft caps](results/01-soft-caps/) | 350 mi | 18 | 98.2% | $0 | $1,514,158.79 |
+| [01 · Soft caps, no custom heuristic](results/01-soft-caps/) | 10 mi, 700 s | 68 | 93.2% | $960 | $1,477,658.53 |
+| [01 · Soft caps, no custom heuristic](results/01-soft-caps/) | 350 mi, 700 s | 18 | 98.2% | $0 | $1,514,158.79 |
 | [02 · Greedy start](results/02-greedy-start/) | 350 mi, 700 s | 53 | 94.7% | $92,670 | $1,591,030.25 |
 | [02 · Greedy start](results/02-greedy-start/) | 350 mi, 1,800 s | 64 | 93.6% | $79,660 | $1,569,903.08 |
 
-The hard-cap plan had the lowest observed objective. These runs compare feasible plans under different solve conditions. The two soft-cap variants share one archived implementation. An [additional comparison log](results/other/unmatched-comparison.log) is excluded because it could not be matched to these runs.
+The hard-cap plan had the lowest observed objective. These runs compare feasible plans under different solve conditions. An [additional comparison log](results/other/unmatched-comparison.log) is excluded because it could not be matched to these runs.
 
 ## What changes the dispatch plan?
 
@@ -42,7 +44,7 @@ Source: finals slides 7, 11 and 15. Order counts follow from the reported shares
 
 The competition model limits each carrier to one out-and-back tour per week. This limits routing flexibility. The solve prioritizes branching on carrier activation variables (priority 1,000). A branching priority guides search without supplying an initial solution.
 
-The hard-cap base case uses no custom initialization heuristic. Slide 13 separately evaluates soft distance limits with and without a MIP start. CPLEX accepted the start in week 3 only. Neither soft variant improved on the base objective in those runs. See the [experimental Python heuristic](experiments/soft-caps/initial_solution.py) and [run details and corrections](ERRATA.md).
+The hard-cap base case uses no custom initialization heuristic. Slide 13 separately evaluates soft distance limits before and after the greedy heuristic was added. In both greedy runs, the start yielded a solution in week 3 only. Neither soft variant improved on the base objective in those runs. See the [experimental Python heuristic](experiments/soft-caps/initial_solution.py) and [run details and corrections](ERRATA.md).
 
 ## From orders to decisions
 
