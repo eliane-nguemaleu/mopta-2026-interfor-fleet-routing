@@ -1,0 +1,30 @@
+================================================================
+DIAGNOSTIC DEPASSEMENTS DE DISTANCE
+================================================================
+Penalite (p_dist_penalty_cost)      : 100 $/mille
+Cap journalier / UB v_dist_over     : 450 / 450 mi
+Cap derniere lane / UB v_last_over  : 100 / 350 mi
+Cout activation (min_weekly_rev)    : 4000 $
+Jour-chauffeurs actifs (total)      : 101
+
+-- Depassement JOURNALIER (v_dist_over) --
+  jours en depassement        : 2  (2.0% des jour-chauffeurs actifs)
+  milles depasses (total)     : 6
+  par depassement moy/med/max : 3 / 3 / 5
+  colles au plafond dur (450) : 0
+
+-- Depassement DERNIERE LANE (v_last_dist_over) --
+  lanes finales en depassement : 1
+  milles depasses (total)      : 4
+  par depassement moy/med/max  : 4 / 4 / 4
+  collees au plafond dur (350) : 0
+
+-- Par semaine (depassement journalier) --
+  semaine 4: 2 jours, 6 mi
+
+-- Lecture economique --
+  penalite totale payee : 960 $
+  = equivalent activation : 0.24 chauffeur-semaine(s)
+
+VERDICT: depassements rares et petits. Gain de flotte plausiblement
+reel (efficacite), pas un artefact de sous-tarification.

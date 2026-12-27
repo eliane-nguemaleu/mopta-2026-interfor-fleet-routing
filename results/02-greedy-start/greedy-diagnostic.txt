@@ -1,0 +1,174 @@
+=================================================================
+WARM-START : DIAGNOSTIC V3 (Greedy - Ultra Rapide)
+=================================================================
+Lanes : reconstruit=11206 | reel=1 | hors domaine=11206
+Echantillon s_Lanes : ['\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00']
+p_initial_X : ecrit=383 | relu=383
+  cle ecrite : {'i_location1': 'HATTIESBURG,MS_CH', 'i_location2': 'WAYNESBORO,MS_mill', 'i_driver': 'TrueTrack Haulers', 'i_day': '1', 'i_weeks': '3', 'i_tour': '1', 'p_initial_X': 1}
+  cle relue  : [(('VANCE,AL_CH', 'MOUNDVILLE,AL_mill', 'StormPort Truck Lines', '1', '4', '1'), 1.0)]
+  s_Days     : ['1', '2', '3']
+
+--- SEMAINE 3 ---
+  Chauffeurs engagés (V_D) : 18
+
+  Détail des Tournées :
+    Driver: TrueTrack Haulers (HD=HATTIESBURG,MS_CH)
+    Rev:   4186$ | Dist:  1825mi | Deadhead:   784mi | Jours: 1 à 5
+    Parcours: HATTIESBURG,MS_CH -> WAYNESBORO,MS_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> ACWORTH,GA_customer -> OPELIKA,AL_mill -> ASHLAND CITY,TN_customer -> MOUNDVILLE,AL_mill -> HALEYVILLE,AL_customer -> HATTIESBURG,MS_CH
+
+    Driver: BoldFront Express (HD=CHICKASAW,AL_CH)
+    Rev:   4129$ | Dist:  1745mi | Deadhead:   617mi | Jours: 1 à 5
+    Parcours: CHICKASAW,AL_CH -> WAYNESBORO,MS_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> HALEYVILLE,AL_customer -> MOUNDVILLE,AL_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> ATHENS,GA_customer -> CHICKASAW,AL_CH
+
+    Driver: CanyonStar Transport (HD=MARION,SC_CH)
+    Rev:   4245$ | Dist:  1658mi | Deadhead:   475mi | Jours: 1 à 5
+    Parcours: MARION,SC_CH -> CONWAY,SC_mill -> CLAY,WV_customer -> EFFINGHAM,SC_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> CONWAY,SC_customer -> MARION,SC_CH
+
+    Driver: ThunderTrail Logistics (HD=LITTLE RIVER,SC_CH)
+    Rev:   4820$ | Dist:  1829mi | Deadhead:   607mi | Jours: 1 à 5
+    Parcours: LITTLE RIVER,SC_CH -> CONWAY,SC_mill -> GREENVILLE,SC_customer -> WARRENTON,GA_mill -> APEX,NC_customer -> EFFINGHAM,SC_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> COWPENS,SC_customer -> LITTLE RIVER,SC_CH
+
+    Driver: SurePath Freightways (HD=HOGANSVILLE,GA_CH)
+    Rev:   4693$ | Dist:  1746mi | Deadhead:   595mi | Jours: 1 à 5
+    Parcours: HOGANSVILLE,GA_CH -> OPELIKA,AL_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> EATONTON,GA_customer -> WARRENTON,GA_mill -> ATHENS,GA_customer -> DUDLEY,GA_mill -> ANNISTON,AL_customer -> MOUNDVILLE,AL_mill -> MARIETTA,GA_customer -> HOGANSVILLE,GA_CH
+
+    Driver: NorthAxis Hauling (HD=ASHFORD,AL_CH)
+    Rev:   4604$ | Dist:  1996mi | Deadhead:   738mi | Jours: 1 à 5
+    Parcours: ASHFORD,AL_CH -> COTTONTON,AL_mill -> ADAIRSVILLE,GA_customer -> BARNESVILLE,GA_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> ANNISTON,AL_customer -> OPELIKA,AL_mill -> AUBURNDALE,FL_customer -> ASHFORD,AL_CH
+
+    Driver: Coastline Cargo Co. (HD=RINCON,GA_CH)
+    Rev:   4696$ | Dist:  1878mi | Deadhead:   645mi | Jours: 1 à 5
+    Parcours: RINCON,GA_CH -> STATESBORO,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> DOUGLASVILLE,GA_customer -> OPELIKA,AL_mill -> JEFFERSON,GA_customer -> WARRENTON,GA_mill -> CHADBOURN,NC_customer -> RINCON,GA_CH
+
+    Driver: HighPlains Logistics (HD=ASHBURN,GA_CH)
+    Rev:   5396$ | Dist:  2463mi | Deadhead:  1015mi | Jours: 1 à 5
+    Parcours: ASHBURN,GA_CH -> CORDELE,GA_mill -> EATONTON,GA_customer -> WARRENTON,GA_mill -> CLERMONT,FL_customer -> BLACKSHEAR,GA_mill -> FAIR PLAY,SC_customer -> BARNESVILLE,GA_mill -> JACKSONVILLE,FL_customer -> FITZGERALD,GA_mill -> CONWAY,SC_customer -> ASHBURN,GA_CH
+
+    Driver: Nightwind Transport (HD=COLUMBIA,SC_CH)
+    Rev:   4187$ | Dist:  1646mi | Deadhead:   540mi | Jours: 1 à 5
+    Parcours: COLUMBIA,SC_CH -> ALLENDALE,SC_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> FAYETTEVILLE,NC_customer -> EFFINGHAM,SC_mill -> CLINTON,NC_customer -> CONWAY,SC_mill -> SAVANNAH,GA_customer -> COLUMBIA,SC_CH
+
+    Driver: JetStream Haulers (HD=COLUMBIANA,AL_CH)
+    Rev:   4257$ | Dist:  2019mi | Deadhead:   925mi | Jours: 1 à 5
+    Parcours: COLUMBIANA,AL_CH -> MOUNDVILLE,AL_mill -> MORRISTOWN,TN_customer -> WARRENTON,GA_mill -> COWPENS,SC_customer -> ALLENDALE,SC_mill -> CORDELE,GA_customer -> CORDELE,GA_mill -> MORGANTON,NC_customer -> COLUMBIANA,AL_CH
+
+    Driver: HawkWing Freight (HD=BUENA VISTA,GA_CH)
+    Rev:   4048$ | Dist:  1448mi | Deadhead:   473mi | Jours: 1 à 5
+    Parcours: BUENA VISTA,GA_CH -> COTTONTON,AL_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> LORIS,SC_customer -> EFFINGHAM,SC_mill -> CONWAY,SC_customer -> ALLENDALE,SC_mill -> HOGANSVILLE,GA_customer -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> BUENA VISTA,GA_CH
+
+    Driver: Liberty Ridge Trucking (HD=HATTIESBURG,MS_CH)
+    Rev:   4938$ | Dist:  1931mi | Deadhead:   543mi | Jours: 1 à 5
+    Parcours: HATTIESBURG,MS_CH -> NEWTON,MS_mill -> BARNESVILLE,GA_customer -> BARNESVILLE,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> HALEYVILLE,AL_customer -> MOUNDVILLE,AL_mill -> OAKWOOD,GA_customer -> WARRENTON,GA_mill -> VANCE,AL_customer -> HATTIESBURG,MS_CH
+
+    Driver: CopperCanyon Carriers (HD=FORSYTH,GA_CH)
+    Rev:   4691$ | Dist:  1671mi | Deadhead:   439mi | Jours: 1 à 5
+    Parcours: FORSYTH,GA_CH -> BARNESVILLE,GA_mill -> JESUP,GA_customer -> BLACKSHEAR,GA_mill -> FAYETTEVILLE,NC_customer -> EFFINGHAM,SC_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> ROCK HILL,SC_customer -> FORSYTH,GA_CH
+
+    Driver: EastGate Express (HD=SYLVANIA,GA_CH)
+    Rev:   4887$ | Dist:  2054mi | Deadhead:   928mi | Jours: 1 à 5
+    Parcours: SYLVANIA,GA_CH -> STATESBORO,GA_mill -> AUGUSTA,GA_customer -> WARRENTON,GA_mill -> EVANS,GA_customer -> ALLENDALE,SC_mill -> CONWAY,SC_customer -> EFFINGHAM,SC_mill -> COWPENS,SC_customer -> DUDLEY,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> AUBURNDALE,FL_customer -> SYLVANIA,GA_CH
+
+    Driver: TrueNorth Haulage (HD=BAINBRIDGE,GA_CH)
+    Rev:   4807$ | Dist:  1949mi | Deadhead:   656mi | Jours: 1 à 5
+    Parcours: BAINBRIDGE,GA_CH -> ALBANY,GA_mill -> EVANS,GA_customer -> WARRENTON,GA_mill -> HALEYVILLE,AL_customer -> MOUNDVILLE,AL_mill -> MOULTRIE,GA_customer -> FITZGERALD,GA_mill -> FORT PIERCE,FL_customer -> BAINBRIDGE,GA_CH
+
+    Driver: NorthernSprings Freight (HD=MOUNT OLIVE,MS_CH)
+    Rev:   4049$ | Dist:  1798mi | Deadhead:   695mi | Jours: 1 à 5
+    Parcours: MOUNT OLIVE,MS_CH -> NEWTON,MS_mill -> VANCE,AL_customer -> MOUNDVILLE,AL_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> HALEYVILLE,AL_customer -> PHILADELPHIA,MS_mill -> ATLANTA,GA_customer -> MOUNT OLIVE,MS_CH
+
+    Driver: CloudPeak Logistics (HD=BUENA VISTA,GA_CH)
+    Rev:   4104$ | Dist:  1458mi | Deadhead:   401mi | Jours: 1 à 5
+    Parcours: BUENA VISTA,GA_CH -> COTTONTON,AL_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> TOWNVILLE,SC_customer -> WARRENTON,GA_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> HOGANSVILLE,GA_customer -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> BUENA VISTA,GA_CH
+
+    Driver: StormPort Truck Lines (HD=VANCE,AL_CH)
+    Rev:   4364$ | Dist:  1996mi | Deadhead:   790mi | Jours: 1 à 5
+    Parcours: VANCE,AL_CH -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> MOBILE,AL_customer -> PHILADELPHIA,MS_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> UNION CITY,GA_customer -> BARNESVILLE,GA_mill -> SPARTANBURG,SC_customer -> VANCE,AL_CH
+
+
+--- SEMAINE 4 ---
+  Chauffeurs engagés (V_D) : 19
+
+  Détail des Tournées :
+    Driver: TrueTrack Haulers (HD=HATTIESBURG,MS_CH)
+    Rev:   4414$ | Dist:  1988mi | Deadhead:   771mi | Jours: 1 à 5
+    Parcours: HATTIESBURG,MS_CH -> WAYNESBORO,MS_mill -> HOGANSVILLE,GA_customer -> OPELIKA,AL_mill -> JEFFERSON,GA_customer -> WARRENTON,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> ASHLAND CITY,TN_customer -> HATTIESBURG,MS_CH
+
+    Driver: BoldFront Express (HD=CHICKASAW,AL_CH)
+    Rev:   4268$ | Dist:  1804mi | Deadhead:   702mi | Jours: 1 à 5
+    Parcours: CHICKASAW,AL_CH -> WAYNESBORO,MS_mill -> UNION CITY,GA_customer -> BARNESVILLE,GA_mill -> EATONTON,GA_customer -> WARRENTON,GA_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> ACWORTH,GA_customer -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> CHICKASAW,AL_CH
+
+    Driver: CanyonStar Transport (HD=MARION,SC_CH)
+    Rev:   4955$ | Dist:  1945mi | Deadhead:   741mi | Jours: 1 à 5
+    Parcours: MARION,SC_CH -> CONWAY,SC_mill -> APEX,NC_customer -> EFFINGHAM,SC_mill -> ABBEVILLE,SC_customer -> WARRENTON,GA_mill -> ALLENDALE,SC_customer -> ALLENDALE,SC_mill -> HOGANSVILLE,GA_customer -> OPELIKA,AL_mill -> AUGUSTA,GA_customer -> STATESBORO,GA_mill -> ACWORTH,GA_customer -> MARION,SC_CH
+
+    Driver: ThunderTrail Logistics (HD=LITTLE RIVER,SC_CH)
+    Rev:   4846$ | Dist:  1794mi | Deadhead:   549mi | Jours: 1 à 5
+    Parcours: LITTLE RIVER,SC_CH -> CONWAY,SC_mill -> ELIZABETH CITY,NC_customer -> EFFINGHAM,SC_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> FAYETTEVILLE,NC_customer -> LITTLE RIVER,SC_CH
+
+    Driver: SurePath Freightways (HD=HOGANSVILLE,GA_CH)
+    Rev:   4939$ | Dist:  2701mi | Deadhead:  1399mi | Jours: 1 à 5
+    Parcours: HOGANSVILLE,GA_CH -> OPELIKA,AL_mill -> COWPENS,SC_customer -> WARRENTON,GA_mill -> MORRISTOWN,TN_customer -> BARNESVILLE,GA_mill -> JEFFERSON,GA_customer -> DUDLEY,GA_mill -> ACWORTH,GA_customer -> COTTONTON,AL_mill -> ATHENS,GA_customer -> ALLENDALE,SC_mill -> APEX,NC_customer -> HOGANSVILLE,GA_CH
+
+    Driver: NorthAxis Hauling (HD=ASHFORD,AL_CH)
+    Rev:   4697$ | Dist:  1932mi | Deadhead:   639mi | Jours: 1 à 5
+    Parcours: ASHFORD,AL_CH -> COTTONTON,AL_mill -> ATHENS,GA_customer -> WARRENTON,GA_mill -> NORCROSS,GA_customer -> BARNESVILLE,GA_mill -> MOBILE,AL_customer -> WAYNESBORO,MS_mill -> UNION CITY,GA_customer -> OPELIKA,AL_mill -> JACKSONVILLE,FL_customer -> ASHFORD,AL_CH
+
+    Driver: RustyRoad Transport (HD=OPELOUSAS,LA_CH)
+    Rev:   4816$ | Dist:  3277mi | Deadhead:  1984mi | Jours: 1 à 5
+    Parcours: OPELOUSAS,LA_CH -> NEWTON,MS_mill -> VANCE,AL_customer -> MILLPORT,AL_mill -> MEMPHIS,TN_customer -> COTTONTON,AL_mill -> MOBILE,AL_customer -> BLACKSHEAR,GA_mill -> SPANISH FORT,AL_customer -> WARRENTON,GA_mill -> TUSCALOOSA,AL_customer -> OPELOUSAS,LA_CH
+
+    Driver: Coastline Cargo Co. (HD=RINCON,GA_CH)
+    Rev:   4103$ | Dist:  2076mi | Deadhead:   944mi | Jours: 1 à 5
+    Parcours: RINCON,GA_CH -> STATESBORO,GA_mill -> APEX,NC_customer -> EFFINGHAM,SC_mill -> COWPENS,SC_customer -> WARRENTON,GA_mill -> MOSHEIM,TN_customer -> BARNESVILLE,GA_mill -> LOCUST,NC_customer -> RINCON,GA_CH
+
+    Driver: HighPlains Logistics (HD=ASHBURN,GA_CH)
+    Rev:   4003$ | Dist:  1738mi | Deadhead:   703mi | Jours: 1 à 5
+    Parcours: ASHBURN,GA_CH -> CORDELE,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> ASHBURN,GA_customer -> FITZGERALD,GA_mill -> AUBURNDALE,FL_customer -> BLACKSHEAR,GA_mill -> BIRMINGHAM,AL_customer -> ASHBURN,GA_CH
+
+    Driver: Nightwind Transport (HD=COLUMBIA,SC_CH)
+    Rev:   4376$ | Dist:  1506mi | Deadhead:   440mi | Jours: 1 à 5
+    Parcours: COLUMBIA,SC_CH -> ALLENDALE,SC_mill -> JACKSONVILLE,FL_customer -> BLACKSHEAR,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> ASHBURN,GA_customer -> CORDELE,GA_mill -> CONWAY,SC_customer -> COLUMBIA,SC_CH
+
+    Driver: JetStream Haulers (HD=COLUMBIANA,AL_CH)
+    Rev:   4306$ | Dist:  1978mi | Deadhead:   887mi | Jours: 1 à 5
+    Parcours: COLUMBIANA,AL_CH -> MOUNDVILLE,AL_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> SAVANNAH,GA_customer -> STATESBORO,GA_mill -> BARNESVILLE,GA_customer -> DUDLEY,GA_mill -> ADAIRSVILLE,GA_customer -> OPELIKA,AL_mill -> JACKSONVILLE,FL_customer -> COLUMBIANA,AL_CH
+
+    Driver: HawkWing Freight (HD=BUENA VISTA,GA_CH)
+    Rev:   4075$ | Dist:  1860mi | Deadhead:   776mi | Jours: 1 à 5
+    Parcours: BUENA VISTA,GA_CH -> COTTONTON,AL_mill -> AUBURNDALE,FL_customer -> BLACKSHEAR,GA_mill -> CARTERSVILLE,GA_customer -> BARNESVILLE,GA_mill -> ORLANDO,FL_customer -> BUENA VISTA,GA_CH
+
+    Driver: Liberty Ridge Trucking (HD=HATTIESBURG,MS_CH)
+    Rev:   4575$ | Dist:  2013mi | Deadhead:   805mi | Jours: 1 à 5
+    Parcours: HATTIESBURG,MS_CH -> NEWTON,MS_mill -> UNION CITY,GA_customer -> BARNESVILLE,GA_mill -> VANCE,AL_customer -> MOUNDVILLE,AL_mill -> HALEYVILLE,AL_customer -> MILLPORT,AL_mill -> ACWORTH,GA_customer -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> FAIRBURN,GA_customer -> HATTIESBURG,MS_CH
+
+    Driver: CopperCanyon Carriers (HD=FORSYTH,GA_CH)
+    Rev:   4546$ | Dist:  2034mi | Deadhead:   792mi | Jours: 1 à 5
+    Parcours: FORSYTH,GA_CH -> BARNESVILLE,GA_mill -> ORLANDO,FL_customer -> BLACKSHEAR,GA_mill -> APEX,NC_customer -> EFFINGHAM,SC_mill -> FAYETTEVILLE,NC_customer -> CONWAY,SC_mill -> JACKSONVILLE,FL_customer -> FORSYTH,GA_CH
+
+    Driver: EastGate Express (HD=SYLVANIA,GA_CH)
+    Rev:   4071$ | Dist:  1572mi | Deadhead:   499mi | Jours: 1 à 5
+    Parcours: SYLVANIA,GA_CH -> STATESBORO,GA_mill -> AUBURNDALE,FL_customer -> BLACKSHEAR,GA_mill -> CONWAY,SC_customer -> CONWAY,SC_mill -> MOULTRIE,GA_customer -> SYLVANIA,GA_CH
+
+    Driver: TrueNorth Haulage (HD=BAINBRIDGE,GA_CH)
+    Rev:   4101$ | Dist:  2061mi | Deadhead:   963mi | Jours: 1 à 5
+    Parcours: BAINBRIDGE,GA_CH -> ALBANY,GA_mill -> ACWORTH,GA_customer -> BARNESVILLE,GA_mill -> ORLANDO,FL_customer -> BLACKSHEAR,GA_mill -> AUBURNDALE,FL_customer -> FITZGERALD,GA_mill -> CANON,GA_customer -> BAINBRIDGE,GA_CH
+
+    Driver: NorthernSprings Freight (HD=MOUNT OLIVE,MS_CH)
+    Rev:   4742$ | Dist:  2038mi | Deadhead:   810mi | Jours: 1 à 5
+    Parcours: MOUNT OLIVE,MS_CH -> NEWTON,MS_mill -> UNION CITY,GA_customer -> OPELIKA,AL_mill -> MOULTRIE,GA_customer -> ALBANY,GA_mill -> GAINESVILLE,GA_customer -> WARRENTON,GA_mill -> PINE MOUNTAIN VALLEY,GA_customer -> COTTONTON,AL_mill -> BERLIN,GA_customer -> FITZGERALD,GA_mill -> ACWORTH,GA_customer -> MOUNT OLIVE,MS_CH
+
+    Driver: CloudPeak Logistics (HD=BUENA VISTA,GA_CH)
+    Rev:   4591$ | Dist:  1785mi | Deadhead:   597mi | Jours: 1 à 5
+    Parcours: BUENA VISTA,GA_CH -> COTTONTON,AL_mill -> AUBURNDALE,FL_customer -> BLACKSHEAR,GA_mill -> CONWAY,SC_customer -> EFFINGHAM,SC_mill -> FOLKSTON,GA_customer -> FITZGERALD,GA_mill -> CARROLLTON,GA_customer -> BUENA VISTA,GA_CH
+
+    Driver: StormPort Truck Lines (HD=VANCE,AL_CH)
+    Rev:   4191$ | Dist:  1846mi | Deadhead:   666mi | Jours: 1 à 5
+    Parcours: VANCE,AL_CH -> MOUNDVILLE,AL_mill -> TOWNVILLE,SC_customer -> WARRENTON,GA_mill -> SHELBY,AL_customer -> OPELIKA,AL_mill -> RUTHERFORDTON,NC_customer -> EFFINGHAM,SC_mill -> JEFFERSON,GA_customer -> VANCE,AL_CH
+
+
+=================================================================
+BILAN GLOBAL DES COMMANDES
+Commandes totales (p_ord >= 1) : 1000.0
+Commandes assignées flotte : 173
+Commandes Open Market (OM) : 827.0
+=================================================================

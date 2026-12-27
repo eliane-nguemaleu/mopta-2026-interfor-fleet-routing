@@ -5,6 +5,22 @@
 
 Which lumber deliveries should a dedicated fleet handle, and which should go to the open market? This project models that choice alongside the routes and schedules needed to serve those deliveries. The objective accounts for dedicated travel, subcontracted shipments and the cost of leaving carriers inactive.
 
+## Study design and results
+
+[Final presentation (PowerPoint)](docs/MOPTA-2026-finals.pptx) · [Original report (PDF)](docs/original-report.pdf) · [Corrections and run settings](ERRATA.md)
+
+Each configuration links to its source material, workbooks and available diagnostics. The study covers 1,000 orders across two weeks. Objectives include applicable penalties. Time settings are per weekly solve.
+
+| Configuration | Run | Fleet orders | Open market | Penalty | Total cost |
+|---|---|---:|---:|---:|---:|
+| [00 · Baseline](results/00-baseline/) | Hard limits | 70 | 93.0% | $0 | $1,471,423.87 |
+| [01 · Soft caps](results/01-soft-caps/) | 10 mi | 68 | 93.2% | $960 | $1,477,658.53 |
+| [01 · Soft caps](results/01-soft-caps/) | 350 mi | 18 | 98.2% | $0 | $1,514,158.79 |
+| [02 · Greedy start](results/02-greedy-start/) | 350 mi, 700 s | 53 | 94.7% | $92,670 | $1,591,030.25 |
+| [02 · Greedy start](results/02-greedy-start/) | 350 mi, 1,800 s | 64 | 93.6% | $79,660 | $1,569,903.08 |
+
+The hard-cap plan had the lowest observed objective. These runs compare feasible plans under different solve conditions. The two soft-cap variants share one archived implementation. An [additional comparison log](results/other/unmatched-comparison.log) is excluded because it could not be matched to these runs.
+
 ## What changes the dispatch plan?
 
 The August 2026 finals presentation reports a two-week case with **1,000 loads and 20 carriers**. The base plan assigns 70 loads to the dedicated fleet and 930 to the open market. Fifteen carriers operate at least once over the horizon. The reported final MIP gap is 1.20%.
@@ -35,7 +51,7 @@ The hard-cap base case uses no custom initialization heuristic. Slide 13 separat
 3. [Python reporting](AIMMS_MOPTA_2026/post_solve.py) matches dedicated movements to individual orders by origin, destination and week. Within a group it assigns sorted order IDs to available dedicated movements, then labels remaining orders as open market. This step translates the solution into dispatch records after optimization.
 4. The AIMMS WebUI and Excel report expose the resulting orders, tours and carrier metrics.
 
-## Run the project
+## Run the baseline
 
 Open AIMMS_MOPTA_2026/AIMMS_MOPTA_2026.aimms in AIMMS with CPLEX and Python Bridge available. The project references AIMMS 26.1.4.12 (x64). Python 3.13 dependencies are declared in pyproject.toml and uv.lock. If provisioning manually, run `uv sync --frozen` from the project directory.
 

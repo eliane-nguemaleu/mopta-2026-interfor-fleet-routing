@@ -1,0 +1,29 @@
+================================================================
+DIAGNOSTIC DEPASSEMENTS DE DISTANCE
+================================================================
+Penalite (p_dist_penalty_cost)      : 100 $/mille
+Cap journalier / UB v_dist_over     : 450 / 450 mi
+Cap derniere lane / UB v_last_over  : 100 / 350 mi
+Cout activation (min_weekly_rev)    : 4000 $
+Jour-chauffeurs actifs (total)      : 31
+
+-- Depassement JOURNALIER (v_dist_over) --
+  jours en depassement        : 0  (0.0% des jour-chauffeurs actifs)
+  milles depasses (total)     : 0
+  par depassement moy/med/max : 0 / 0 / 0
+  colles au plafond dur (450) : 0
+
+-- Depassement DERNIERE LANE (v_last_dist_over) --
+  lanes finales en depassement : 0
+  milles depasses (total)      : 0
+  par depassement moy/med/max  : 0 / 0 / 0
+  collees au plafond dur (350) : 0
+
+-- Par semaine (depassement journalier) --
+
+-- Lecture economique --
+  penalite totale payee : 0 $
+  = equivalent activation : 0.00 chauffeur-semaine(s)
+
+VERDICT: aucun depassement. Caps souples inactifs dans cette solution
+(equivaut au cap dur). Le gain de flotte, s'il existe, vient d'ailleurs.

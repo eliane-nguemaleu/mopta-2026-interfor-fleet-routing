@@ -1,0 +1,158 @@
+
+Solve problem 'Model_declaration' with 414542 rows, 256598 columns (233310 binaries, 322 generals), and 3597332 nonzeros.
+Version identifier: 22.1.0.0 | 2022-03-09 | 1a383f8ce
+CPXPARAM_Benders_Strategy                        -1
+CPXPARAM_MultiObjective_Display                  0
+CPXPARAM_MIP_Display                             3
+CPXPARAM_MIP_Strategy_CallbackReducedLP          0
+CPXPARAM_Emphasis_MIP                            2
+CPXPARAM_Barrier_Display                         0
+CPXPARAM_TimeLimit                               700
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0.014999999999999999
+Legacy callback                                  i
+Processing 1 MIP starts.
+MIP start 'm1' defined no solution.
+Warning:  No solution found from 1 MIP starts.
+Retaining values of one MIP start for possible repair.
+Found incumbent of value 763464.743000 after 1.77 sec. (368.37 ticks)
+Tried aggregator 3 times.
+MIP Presolve eliminated 376807 rows and 104701 columns.
+MIP Presolve modified 553417 coefficients.
+Aggregator did 51 substitutions.
+Reduced MIP has 37684 rows, 151846 columns, and 1659296 nonzeros.
+Reduced MIP has 149574 binaries, 52 generals, 0 SOSs, and 0 indicators.
+Presolve time = 12.47 sec. (9092.82 ticks)
+Probing fixed 56 vars, tightened 0 bounds.
+Probing time = 13.89 sec. (504.82 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve eliminated 19 rows and 75 columns.
+MIP Presolve modified 15 coefficients.
+Reduced MIP has 37665 rows, 151771 columns, and 1658641 nonzeros.
+Reduced MIP has 149499 binaries, 52 generals, 0 SOSs, and 0 indicators.
+Presolve time = 4.41 sec. (1511.35 ticks)
+Probing time = 1.45 sec. (54.80 ticks)
+Clique table members: 94897.
+MIP emphasis: optimality.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 16 threads.
+Root relaxation solution time = 86.47 sec. (9055.08 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                       763464.7430   374884.8330            50.90%
+Found incumbent of value 763464.743000 after 123.05 sec. (21383.03 ticks)
+      0     0   715384.9730   654   763464.7430   715384.9730    15684    6.30%
+      0     0   715910.5373   664   763464.7430     Cuts: 470    17855    6.23%
+*     0+    0                       750873.3700   715910.5373             4.66%
+Found incumbent of value 750873.370000 after 151.66 sec. (32605.70 ticks)
+      0     0   715991.1719   587   750873.3700     Cuts: 300    18948    4.65%
+      0     0   716015.0825   577   750873.3700     Cuts: 464    19645    4.64%
+*     0+    0                       747895.6050   716015.0825             4.26%
+Found incumbent of value 747895.605000 after 156.02 sec. (34338.09 ticks)
+*     0+    0                       745813.9730   716015.0825             4.00%
+Found incumbent of value 745813.973000 after 158.39 sec. (34666.14 ticks)
+      0     0   716031.7314   575   745813.9730     Cuts: 360    20234    3.99%
+      0     0   716032.9632   597   745813.9730     Cuts: 328    20547    3.99%
+Repair heuristic found nothing.
+      0     2   716032.9632   597   745813.9730   716032.9632    20547    3.99%
+Elapsed time = 249.19 sec. (59007.29 ticks, tree = 0.02 MB, solutions = 3)
+      5     7   716042.6790   558   745813.9730   716032.9632    20929    3.99%
+                                                  Impl Bds: 3                  
+     23    24   716042.6790   584   745813.9730   716032.9632    21328    3.99%
+    349   316   716076.3440   512   745813.9730   716032.9632    82863    3.99%
+   1141   862   716908.9441   353   745813.9730   716032.9632   171889    3.99%
+
+GUB cover cuts applied:  63
+Clique cuts applied:  5
+Cover cuts applied:  34
+Implied bound cuts applied:  72
+Flow cuts applied:  43
+Mixed integer rounding cuts applied:  551
+Zero-half cuts applied:  48
+Gomory fractional cuts applied:  7
+
+Root node processing (before b&c):
+  Real time             =  246.13 sec. (58141.61 ticks)
+Parallel b&c, 16 threads:
+  Real time             =  455.28 sec. (26195.70 ticks)
+  Sync time (average)   =   86.42 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =  701.41 sec. (84337.31 ticks)
+
+MIP - Time limit exceeded, integer feasible:  Objective = 7.4581397300e+05
+Current MIP best bound = 7.1603296323e+05 (gap = 3.99%)
+Solution time = 702.05 sec.  Iterations = 205750  Nodes = 1142
+Deterministic time = 84338.05 ticks    (120.13 ticks/sec)
+
+
+Solve problem 'Model_declaration' with 418307 rows, 260363 columns (237010 binaries, 387 generals), and 3656662 nonzeros.
+Version identifier: 22.1.0.0 | 2022-03-09 | 1a383f8ce
+CPXPARAM_Benders_Strategy                        -1
+CPXPARAM_MultiObjective_Display                  0
+CPXPARAM_MIP_Display                             3
+CPXPARAM_MIP_Strategy_CallbackReducedLP          0
+CPXPARAM_Emphasis_MIP                            2
+CPXPARAM_Barrier_Display                         0
+CPXPARAM_TimeLimit                               700
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0.014999999999999999
+Legacy callback                                  i
+Processing 1 MIP starts.
+MIP start 'm1' defined no solution.
+Warning:  No solution found from 1 MIP starts.
+Retaining values of one MIP start for possible repair.
+Found incumbent of value 1514158.787000 after 1.39 sec. (340.52 ticks)
+Tried aggregator 3 times.
+MIP Presolve eliminated 375447 rows and 85524 columns.
+MIP Presolve modified 547972 coefficients.
+Aggregator did 50 substitutions.
+Reduced MIP has 42810 rows, 174789 columns, and 1940593 nonzeros.
+Reduced MIP has 172317 binaries, 71 generals, 0 SOSs, and 0 indicators.
+Presolve time = 11.66 sec. (6970.04 ticks)
+Probing time = 1.14 sec. (69.13 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 42810 rows, 174789 columns, and 1940593 nonzeros.
+Reduced MIP has 172317 binaries, 71 generals, 0 SOSs, and 0 indicators.
+Presolve time = 3.17 sec. (1079.75 ticks)
+Probing time = 1.09 sec. (68.87 ticks)
+Clique table members: 174237.
+MIP emphasis: optimality.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 16 threads.
+Root relaxation solution time = 199.42 sec. (27864.92 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                      1514158.7870  1074200.1330            29.06%
+Found incumbent of value 1514158.787000 after 220.80 sec. (37306.27 ticks)
+      0     0  1455605.7564  1242  1514158.7870  1455605.7564       85    3.87%
+
+GUB cover cuts applied:  69
+Clique cuts applied:  15
+Cover cuts applied:  52
+Implied bound cuts applied:  3
+Flow cuts applied:  97
+Mixed integer rounding cuts applied:  1253
+Zero-half cuts applied:  71
+Gomory fractional cuts applied:  11
+
+Root node processing (before b&c):
+  Real time             =  700.20 sec. (204136.54 ticks)
+Parallel b&c, 16 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =  700.20 sec. (204136.54 ticks)
+
+MIP - Time limit exceeded, integer feasible:  Objective = 1.5141587870e+06
+Current MIP best bound = 1.4562466049e+06 (gap = 3.82%)
+Solution time = 700.81 sec.  Iterations = 74391  Nodes = 0
+Deterministic time = 204137.28 ticks    (291.29 ticks/sec)
+
